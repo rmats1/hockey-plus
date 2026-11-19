@@ -114,19 +114,15 @@ export async function importSnapshotToFirestore(
       verification.sample = `${sample.collection}/${sample.id}`;
     }
 
+    const idsUrl = new URL("../../src/data/tournament-ids.json", import.meta.url);
+    const existingIds = JSON.parse(await readFile(idsUrl, "utf8"));
     const knownIds = [
       ...new Set([
+        ...existingIds,
         ...snapshot.tournaments.map((tournament) => String(tournament.id)),
-        ...writes
-          .filter((write) => write.collection === "tournaments")
-          .map((write) => write.id),
       ]),
     ].sort();
-    await writeFile(
-      new URL("../../src/data/tournament-ids.json", import.meta.url),
-      `${JSON.stringify(knownIds, null, 2)}\n`,
-      "utf8",
-    );
+    await writeFile(idsUrl, `${JSON.stringify(knownIds, null, 2)}\n`, "utf8");
 
     await runReference.update({
       status: "completed",

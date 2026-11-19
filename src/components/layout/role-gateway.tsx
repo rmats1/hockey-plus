@@ -45,16 +45,24 @@ export function RoleGateway({ mode }: { mode: GatewayMode }) {
       <div className="relative w-full max-w-4xl">
         <div className="flex flex-col items-center text-center">
           <Link href="/" className="flex items-center gap-3 rounded-xl">
-            <span className="relative size-12 overflow-hidden rounded-2xl border border-electric-400/25 shadow-electric">
-              <Image src="/hockey-plus-logo.png" alt="Hockey Plus" fill sizes="48px" className="object-cover" priority />
+            <span className="relative size-16 overflow-hidden rounded-[1.25rem] border border-electric-400/25 shadow-electric sm:size-20">
+              <Image src="/hockey-plus-logo.png" alt="Hockey Plus" fill sizes="80px" className="object-cover" priority />
             </span>
-            <span className="text-xl font-bold tracking-[-0.04em] text-white">
+            <span className="text-2xl font-bold tracking-[-0.04em] text-white">
               Hockey<span className="text-electric-400">Plus</span>
             </span>
           </Link>
           <p className="mt-10 text-[10px] font-semibold uppercase tracking-[0.24em] text-electric-400">{copy.eyebrow}</p>
           <h1 className="mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.045em] text-white min-[380px]:text-4xl sm:text-5xl">{copy.title}</h1>
           <p className="mt-5 max-w-xl text-sm leading-6 text-slate-400">{copy.description}</p>
+          {mode === "panel" && (
+            <Link
+              href="/registro"
+              className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-electric-500 px-6 py-3 text-sm font-semibold text-white shadow-electric transition-colors hover:bg-electric-600"
+            >
+              Creá tu cuenta <ArrowRight aria-hidden="true" size={17} />
+            </Link>
+          )}
         </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -118,9 +126,7 @@ export function RoleGateway({ mode }: { mode: GatewayMode }) {
         <div className="mt-8 flex flex-col items-center justify-between gap-3 text-[11px] text-slate-600 sm:flex-row">
           <span>Los datos y las vistas de cada rol se mantienen separados.</span>
           {mode === "panel" ? (
-            <Link href="/registro" className="font-semibold text-slate-400 hover:text-electric-400">
-              ¿No tenés cuenta? Creá tu perfil
-            </Link>
+            <span className="font-medium text-slate-500">También podés explorar los paneles sin registrarte.</span>
           ) : (
             <Link href="/" className="font-semibold text-slate-400 hover:text-electric-400">
               Volver a seleccionar rol
