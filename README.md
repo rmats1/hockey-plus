@@ -89,3 +89,9 @@ src/
 ## Estado de los datos
 
 La interfaz utiliza datos locales de demostración. Los formularios muestran una confirmación local y no almacenan contraseñas ni datos personales. La autenticación, la persistencia y la sincronización en tiempo real con **Firebase** quedan como siguiente etapa; todavía no se declara una conexión activa.
+
+## Integraciones y respaldo
+
+El inventario de herramientas, skills, conectores y decisiones técnicas está documentado en [INTEGRATIONS.md](INTEGRATIONS.md).
+
+El código tiene un respaldo privado en [GitHub](https://github.com/rmats1/hockey-plus), con validaciones automáticas de ESLint, TypeScript y build mediante GitHub Actions.
