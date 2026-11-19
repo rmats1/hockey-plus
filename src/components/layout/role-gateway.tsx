@@ -97,6 +97,24 @@ export function RoleGateway({ mode }: { mode: GatewayMode }) {
           </Link>
         </div>
 
+        {mode === "panel" && (
+          <Link
+            href="/torneos"
+            className="group mt-6 flex items-center justify-between gap-4 rounded-2xl border border-electric-400/20 bg-electric-500/[0.06] px-5 py-4 transition-colors hover:border-electric-400/40 hover:bg-electric-500/10 sm:px-6"
+          >
+            <span>
+              <span className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-electric-400">
+                <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+                Nuevo · Datos reales
+              </span>
+              <span className="mt-1.5 block text-sm font-semibold text-white">
+                Torneos AAHBA 2026: fixture, posiciones y goleadores
+              </span>
+            </span>
+            <ArrowRight aria-hidden="true" size={18} className="shrink-0 text-electric-400 transition-transform group-hover:translate-x-1" />
+          </Link>
+        )}
+
         <div className="mt-8 flex flex-col items-center justify-between gap-3 text-[11px] text-slate-600 sm:flex-row">
           <span>Los datos y las vistas de cada rol se mantienen separados.</span>
           {mode === "panel" ? (

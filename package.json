@@ -7,13 +7,22 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "scrape:ahba": "node scripts/scrape-ahba.mjs",
+    "import:ahba": "node scripts/import-ahba.mjs",
+    "test:ahba": "node --test scripts/ahba/*.test.mjs"
   },
   "dependencies": {
+    "@next/env": "^16.4.6",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
     "lucide-react": "^1.75.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

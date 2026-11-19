@@ -11,6 +11,7 @@ import {
   ClipboardList,
   LayoutDashboard,
   Presentation,
+  Trophy,
   UsersRound,
   type LucideIcon,
 } from "lucide-react";
@@ -29,6 +30,7 @@ const roleContent: Record<
     initials: "LR",
     navigation: [
       { label: "Panel", href: "/panel/jugador", icon: LayoutDashboard },
+      { label: "Torneos", href: "/torneos", icon: Trophy },
       { label: "Comunidad", href: "/comunidad/jugador", icon: UsersRound },
       { label: "Pizarrón", href: "/pizarron/jugador", icon: Presentation },
       { label: "Perfil", href: "/perfil/jugador", icon: CircleUserRound },
@@ -41,6 +43,7 @@ const roleContent: Record<
     initials: "MS",
     navigation: [
       { label: "Panel", href: "/panel/cuerpo-tecnico", icon: LayoutDashboard },
+      { label: "Torneos", href: "/torneos", icon: Trophy },
       { label: "Plantel", href: "/plantel/cuerpo-tecnico", icon: ClipboardList },
       { label: "Comunidad", href: "/comunidad/cuerpo-tecnico", icon: UsersRound },
       { label: "Pizarrón", href: "/pizarron/cuerpo-tecnico", icon: Presentation },

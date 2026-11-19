@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // /clubs/{clubId}: public AAHBA club data only.
+    // /tournaments/{tournamentId}: public AAHBA tournament data only.
+    // /importRuns/{runId}: public import metadata only; never secrets or PII.
+    //
+    // Document IDs and field schemas are controlled by the AAHBA importer.
+    // Firebase Admin SDK writes bypass Security Rules. No client SDK writes
+    // are allowed, so create/update validators are intentionally unnecessary.
+    // Nested subcollections and all other paths remain private by default.
+    // ===============================================================
+
+    // Explicit default deny for every document, including subcollections.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Public sports data: direct document reads and collection queries only.
+    match /clubs/{clubId} {
+      allow get, list: if true;
+      allow write: if false;
+    }
+
+    match /tournaments/{tournamentId} {
+      allow get, list: if true;
+      allow write: if false;
+    }
+
+    // Import metadata must contain only information intended for public view.
+    match /importRuns/{runId} {
+      allow get, list: if true;
+      allow write: if false;
+    }
+  }
+}

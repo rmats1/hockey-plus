@@ -42,6 +42,14 @@ firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*
 
+# imported source snapshots
+/data/ahba/
+
+# local Google service account keys
+/service-account*.json
+/serviceAccount*.json
+/*-firebase-adminsdk-*.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

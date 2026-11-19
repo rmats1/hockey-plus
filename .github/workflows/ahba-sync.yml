@@ -1,0 +1,68 @@
+name: Sincronizar datos AAHBA
+
+on:
+  schedule:
+    # 08:00 en Argentina (UTC-3), todos los días.
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ahba-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Scraper, Firestore y publicación
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Configurar credenciales de Google
+        env:
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/gcloud"
+          printf '%s' "$GCP_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/gcloud/service-account.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/gcloud/service-account.json" >> "$GITHUB_ENV"
+          echo "FIREBASE_SERVICE_ACCOUNT_PATH=$RUNNER_TEMP/gcloud/service-account.json" >> "$GITHUB_ENV"
+
+      - name: Extraer torneos de la temporada actual
+        run: npm run scrape:ahba
+
+      - name: Extraer detalle de Primera Femenino
+        run: npm run scrape:ahba -- --branch F --category 001 --details --output data/ahba/primera-femenina.json
+
+      - name: Extraer detalle de Primera Masculino
+        run: npm run scrape:ahba -- --branch M --category 011 --details --output data/ahba/primera-masculino.json
+
+      - name: Importar datos a Firestore
+        run: |
+          npm run import:ahba -- --input data/ahba/latest.json
+          npm run import:ahba -- --input data/ahba/primera-femenina.json
+          npm run import:ahba -- --input data/ahba/primera-masculino.json
+
+      - name: Ejecutar pruebas del importador
+        run: npm run test:ahba
+
+      - name: Compilar sitio estático
+        run: npm run build
+
+      - name: Publicar en Firebase Hosting
+        run: npx -y firebase-tools@latest deploy --only hosting --project hockey-plus --non-interactive
+
+      - name: Eliminar credenciales temporales
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/gcloud"

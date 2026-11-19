@@ -12,9 +12,11 @@ Inventario revisado el 19 de noviembre de 2026. Las skills y los plugins de Anti
 | Tailwind CSS 4 | Instalado y validado | Estilos y diseño responsive |
 | Lucide React | Instalado | Iconografía |
 | ESLint | Instalado y validado | Calidad de código (`npm run lint`) |
-| Firebase Authentication | Pendiente de proyecto | Registro e inicio de sesión |
-| Cloud Firestore | Pendiente de proyecto | Persistencia de perfiles, plantel y comunidad |
-| Firebase Hosting / App Hosting | Para la etapa de despliegue | Publicación de la aplicación |
+| Firebase Authentication | Proyecto creado; integración pendiente | Registro e inicio de sesión |
+| Cloud Firestore | Enterprise Native `hockey-plus-native` en `southamerica-east1` | Persistencia de perfiles, plantel, comunidad y datos deportivos |
+| Firebase Admin SDK | Instalado; importador implementado | Escritura servidor de snapshots deportivos |
+| Firebase Hosting | Publicado en https://hockey-plus.web.app | Sitio estático de la aplicación |
+| AAHBA TournamentTracker | Extractor e importador validados con datos reales en Firestore | Clubes, torneos, fixture, posiciones y goleadores reales |
 
 La aplicación todavía utiliza datos locales de demostración. No se instaló el SDK de Firebase ni se declaró una conexión remota activa todavía.
 
@@ -68,7 +70,7 @@ Estos plugins están disponibles en la máquina, pero no todos deben utilizarse 
 | Conector | Situación comprobada |
 | --- | --- |
 | Gemini API Docs | Configurado por plugin y cargado en la sesión de auditoría; el servidor respondió |
-| Firebase MCP | Configuración global válida (`npx -y firebase-tools@latest mcp`); requiere reiniciar Antigravity para cargarlo |
+| Firebase MCP | Conectado y autenticado; proyecto `hockey-plus` creado y seleccionado |
 | Developer Knowledge | Declarado por plugins de Google; no estaba expuesto en la sesión |
 | Harness | Declarado por su plugin; no estaba expuesto y no es necesario para el proyecto |
 | Supabase | Existe en la configuración global, pero no estaba activo ni se utilizará como backend de Hockey Plus |
@@ -90,8 +92,7 @@ Instagram, Facebook, X y WhatsApp están integrados como enlaces externos. No ex
 
 ## Decisiones pendientes
 
-1. Reiniciar Antigravity para cargar Firebase MCP.
-2. Elegir entre el proyecto Firebase existente `hockeybuenosaires-web` o crear uno exclusivo para Hockey Plus.
-3. Identificar la edición y ubicación de Firestore antes de instalar dependencias o escribir reglas.
-4. Integrar Firebase Auth y Firestore sin cambiar la separación entre los perfiles de Jugador y Cuerpo Técnico.
-5. Elegir Firebase Hosting o App Hosting cuando se defina el despliegue y la necesidad de SSR.
+1. Importar el detalle de más torneos y definir la frecuencia de actualización automática de los datos de AAHBA.
+2. Integrar Firebase Auth sin cambiar la separación entre los perfiles de Jugador y Cuerpo Técnico.
+3. Reemplazar los datos de demostración de los paneles, perfiles y comunidad por datos reales (la sección `/torneos` ya usa datos reales).
+4. Elegir Firebase Hosting o App Hosting cuando se defina el despliegue y la necesidad de SSR.

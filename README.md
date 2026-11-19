@@ -88,7 +88,37 @@ src/
 
 ## Estado de los datos
 
-La interfaz utiliza datos locales de demostración. Los formularios muestran una confirmación local y no almacenan contraseñas ni datos personales. La autenticación, la persistencia y la sincronización en tiempo real con **Firebase** quedan como siguiente etapa; todavía no se declara una conexión activa.
+La interfaz utiliza datos locales de demostración. Los formularios muestran una confirmación local y no almacenan contraseñas ni datos personales. La autenticación y el reemplazo de los datos de demostración en la interfaz quedan como siguiente etapa.
+
+Ya existe un importador funcional de datos reales de AAHBA TournamentTracker. Genera snapshots JSON de clubes y torneos, con opción de incluir fixture, posiciones y goleadores, y puede persistirlos en Firestore Enterprise mediante Admin SDK.
+
+```bash
+npm run scrape:ahba -- --branch F --category 001 --details --limit 1
+npm run import:ahba -- --input data/ahba/latest.json --dry-run
+npm run import:ahba -- --input data/ahba/latest.json
+npm run test:ahba
+```
+
+Consultá la [guía del importador de AAHBA](docs/ahba-scraper.md) para ver todas las opciones.
+
+### Datos reales en la interfaz
+
+La sección pública **`/torneos`** lee Firestore directamente desde el navegador con el SDK web de Firebase, usando las reglas de solo lectura pública. No requiere iniciar sesión.
+
+- `/torneos`: listado de los 239 torneos de la temporada 2026 con búsqueda y filtros por rama y categoría.
+- `/torneos/[id]`: detalle del torneo. Para los torneos importados con `--details` muestra fixture (por fase, zona y fecha), tabla de posiciones y goleadores; el resto indica que solo tiene resumen.
+
+La configuración pública del SDK está en `src/lib/firebase/client.ts` y puede sobrescribirse con variables `NEXT_PUBLIC_FIREBASE_*` y `NEXT_PUBLIC_FIRESTORE_DATABASE_ID`. La base usada es `hockey-plus-native`.
+
+## Publicación
+
+El sitio se exporta como páginas estáticas (`output: "export"`) y se publica en **Firebase Hosting**:
+
+- Producción: https://hockey-plus.web.app
+- Build: `npm run build` genera `out/`, incluida una página por torneo de `src/data/tournament-ids.json`.
+- Deploy: `npx -y firebase-tools@latest deploy --only hosting --project hockey-plus`
+
+El workflow `.github/workflows/ahba-sync.yml` ejecuta diariamente a las 08:00 (Argentina) el scraper, la importación a Firestore, las pruebas, el build y el deploy. Requiere el secreto `GCP_SERVICE_ACCOUNT_JSON` con una cuenta de servicio de solo lectura/escritura de datos y deploy de Hosting.
 
 ## Integraciones y respaldo
 
