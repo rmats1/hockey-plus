@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="Fotos de partidos, terceros tiempos y categorías inferiores de la comunidad de hockey sobre césped.">
+  <meta property="og:title" content="Hockey Plus — Galería de fotos">
+  <meta property="og:description" content="Fotos de partidos, terceros tiempos y categorías inferiores de la comunidad de hockey sobre césped.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hockey-plus.com.ar/galeria.html">
+  <meta property="og:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hockey Plus — Galería de fotos">
+  <meta name="twitter:description" content="Fotos de partidos, terceros tiempos y categorías inferiores de la comunidad de hockey sobre césped.">
+  <meta name="twitter:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <meta name="theme-color" content="#0b7655">
+  <title>Hockey Plus — Galería de fotos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .galeria-filtro {
+      display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .galeria-btn {
+      padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--surface-soft); color: var(--fg); font: 600 12px var(--body);
+      cursor: pointer; white-space: nowrap;
+    }
+    .galeria-btn:hover { background: var(--line); }
+    .galeria-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .galeria-item {
+      aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--line); background: var(--surface-soft);
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .galeria-item:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    .galeria-placeholder {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; padding: 16px; font-size: 13px; color: var(--muted); text-align: center;
+    }
+    .galeria-placeholder .icon { font-size: 32px; }
+    .galeria-titulo { font: 700 14px var(--display); color: var(--fg); }
+    .galeria-sub { font-size: 12px; color: var(--muted); }
+    .modal {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.7);
+      display: none; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .modal.visible { display: flex; }
+    .modal-contenido {
+      background: var(--surface); border-radius: 12px; max-width: 700px; max-height: 85vh;
+      overflow: auto; position: relative; padding: 24px; position: relative;
+    }
+    .modal-cerrar {
+      position: absolute; top: 12px; right: 16px; font-size: 24px;
+      background: none; border: none; color: var(--muted); cursor: pointer;
+    }
+    .modal-cerrar:hover { color: var(--fg); }
+    .modal-imagen {
+      width: 100%; aspect-ratio: 4 / 3; border-radius: 8px;
+      background: var(--surface-soft); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px; color: var(--muted);
+      font-size: 14px;
+    }
+    .modal-titulo { font: 700 20px var(--display); color: var(--fg); margin: 0 0 8px; }
+    .modal-fecha { font-size: 12px; color: var(--muted); }
+  </style>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Hockey Plus — Galería de fotos",
+      "description": "Fotos de partidos, terceros tiempos y categorías inferiores de la comunidad de hockey sobre césped.",
+      "url": "https://hockey-plus.com.ar/galeria.html",
+      "inLanguage": "es-AR",
+      "isPartOf": {
+        "@type": "Website",
+        "name": "Hockey Plus",
+        "url": "https://hockey-plus.com.ar/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Hockey Plus",
+          "url": "https://hockey-plus.com.ar/",
+          "logo": "https://hockey-plus.com.ar/icons/icon.svg"
+        }
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://hockey-plus.com.ar/buscador.html?q={search_term}",
+        "query-input": "required name=search_term"
+      }
+    }
+  </script>
+  </head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="nav-row">
+        <div class="brand" aria-label="Hockey Plus, hockey sobre césped en Buenos Aires">
+          <div class="mark" aria-hidden="true">H+</div>
+          <div>
+            <div class="brand-name">Hockey <span>Plus</span></div>
+            <div class="brand-sub">Comunidad de hockey · Argentina</div>
+          </div>
+        </div>
+
+        <label for="province-select" class="nav-label">Provincia</label>
+        <select id="province-select" class="province-select" aria-label="Seleccionar provincia">
+          <option value="buenos-aires">Buenos Aires</option>
+          <option value="cordoba">Córdoba</option>
+          <option value="santa-fe">Santa Fe</option>
+          <option value="mendoza">Mendoza</option>
+        </select>
+
+        <a href="index.html" class="nav-btn">Resultados</a>
+        <a href="noticias.html" class="nav-btn">Noticias</a>
+        <a href="contacto.html" class="nav-btn">Contacto</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="buscador.html" class="nav-btn">🔍 Buscar</a>
+        <a href="calendario.html" class="nav-btn">📅 Calendario</a>
+        <a href="clubes.html" class="nav-btn">🏟️ Clubes</a>
+        <a href="sumate.html" class="nav-btn">🤝 Sumate</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro/oscuro">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="galeria-filtro">
+        <button class="galeria-btn active" data-filtro="todos">Todos</button>
+        <button class="galeria-btn" data-filtro="partidos">Partidos</button>
+        <button class="galeria-btn" data-filtro="tercer-tiempo">Tercer tiempo</button>
+        <button class="galeria-btn" data-filtro="inferiores">Inferiores</button>
+      </div>
+
+      <div class="galeria-grid" id="galeria-grid"></div>
+
+      <!-- Modal -->
+      <div class="modal" id="modal-foto">
+        <button class="modal-cerrar" id="modal-cerrar" aria-label="Cerrar">✕</button>
+        <div class="modal-contenido">
+          <div class="modal-imagen" id="modal-imagen">
+            <span class="icon">📸</span>
+            <div class="modal-titulo" id="modal-titulo"></div>
+            <div class="modal-fecha" id="modal-fecha"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span class="footer-brand">H+ · Hockey Plus</span>
+      <span>Una comunidad para el hockey sobre césped en Buenos Aires, Córdoba y Santa Fe.</span>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Hockey Plus SW registrado:', reg.scope))
+        .catch((err) => console.log('Hockey Plus SW falló:', err));
+    }
+  </script>
+</body>
+</html>

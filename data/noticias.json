@@ -1,0 +1,45 @@
+{
+  "provincia": "Buenos Aires",
+  "noticias": [
+    {
+      "id": 1,
+      "titulo": "San Fernando se afianza en la cima de Caballeros A",
+      "resumen": "Con una victoria contundente sobre S. Bárbara, el equipo lidera la tabla con 58 puntos y mira la Fecha 27 como una oportunidad para estirar la diferencia.",
+      "fecha": "2026-10-26",
+      "categoria": "Resultados",
+      "destacada": true
+    },
+    {
+      "id": 2,
+      "titulo": "Damas A: GEBA recupera terreno tras vencer a Quilmes",
+      "resumen": "Un 4-0 contundente le permite al equipo volver al podio de posiciones y acercarse a los punteros del torneo femenino.",
+      "fecha": "2026-10-25",
+      "categoria": "Resultados",
+      "destacada": false
+    },
+    {
+      "id": 3,
+      "titulo": "Inferiores: Sub-19 Masculino con fecha clave este sábado",
+      "resumen": "San Fernando y DUCLO se enfrentan en partidos definitorios por el liderazgo de la categoría. Toda la comunidad aguarda los resultados.",
+      "fecha": "2026-10-23",
+      "categoria": "Inferiores",
+      "destacada": false
+    },
+    {
+      "id": 4,
+      "titulo": "Nueva comunidad de hockey se suma en Lomas de Zamora",
+      "resumen": "Un grupo de ex jugadoras y familias formó una subcomisión local para acompañar los partidos de Lomas en todas sus divisiones.",
+      "fecha": "2026-10-20",
+      "categoria": "Comunidad",
+      "destacada": false
+    },
+    {
+      "id": 5,
+      "titulo": "Próximos partidos de Caballeros C y Damas C",
+      "resumen": "Este sábado se juegan los encuentros de la Fecha 19 en ambas divisiones. Quesera y San Isidro buscan mantener el ritmo en la cima.",
+      "fecha": "2026-10-22",
+      "categoria": "Fixture",
+      "destacada": false
+    }
+  ]
+}

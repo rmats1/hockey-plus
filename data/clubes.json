@@ -1,0 +1,149 @@
+{
+  "provincia": "Buenos Aires",
+  "clubes": [
+    {
+      "id": "san-fernando",
+      "nombre": "San Fernando",
+      "ciudad": "San Fernando",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. Libertador y Gutiérrez, San Fernando",
+      "telefono": "+54 11 4744-1234",
+      "email": "info@sanfernando.com.ar",
+      "instagram": "@sanfernando.hockey",
+      "divisiones": ["Caballeros A", "Damas A", "Sub-19 M", "Sub-19 F"],
+      "color": "#0b7655"
+    },
+    {
+      "id": "mitre",
+      "nombre": "Mitre",
+      "ciudad": "San Martín",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. Pres. Perón 2300, San Martín",
+      "telefono": "+54 11 4750-5678",
+      "email": "contacto@mitreclub.com.ar",
+      "instagram": "@mitre.hockey",
+      "divisiones": ["Caballeros A", "Damas A", "Sub-19 M"],
+      "color": "#c05044"
+    },
+    {
+      "id": "duclo",
+      "nombre": "DUCLO",
+      "ciudad": "La Plata",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. 13 y 62, La Plata",
+      "telefono": "+54 221 483-9012",
+      "email": "duclo@duclo.org.ar",
+      "instagram": "@duclohockey",
+      "divisiones": ["Caballeros A", "Damas A", "Sub-19 M"],
+      "color": "#1f4e79"
+    },
+    {
+      "id": "hurling",
+      "nombre": "Hurling",
+      "ciudad": "Hurlingham",
+      "cancha": "Cancha Principal",
+      "direccion": "General Paz y Congreso, Hurlingham",
+      "telefono": "+54 11 4666-3344",
+      "email": "hockey@hurlingclub.com.ar",
+      "instagram": "@hurlingclubhockey",
+      "divisiones": ["Caballeros A", "Damas A"],
+      "color": "#8b0000"
+    },
+    {
+      "id": "quilmes",
+      "nombre": "Quilmes",
+      "ciudad": "Quilmes",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. Calchaquí 1500, Quilmes",
+      "telefono": "+54 11 4220-7788",
+      "email": "quilmes.hockey@quilmesac.com.ar",
+      "instagram": "@quilmesac.hockey",
+      "divisiones": ["Caballeros A", "Damas A", "Caballeros B", "Damas B"],
+      "color": "#0044cc"
+    },
+    {
+      "id": "ciudad",
+      "nombre": "Ciudad",
+      "ciudad": "Buenos Aires",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. Del Libertador 6800, CABA",
+      "telefono": "+54 11 4782-5566",
+      "email": "ciudad@clubciudad.com.ar",
+      "instagram": "@clubciudad.hockey",
+      "divisiones": ["Caballeros A", "Damas A"],
+      "color": "#2e5a88"
+    },
+    {
+      "id": "bco-provincia",
+      "nombre": "Banco Provincia",
+      "ciudad": "La Plata",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. 13 y 66, La Plata",
+      "telefono": "+54 221 423-4455",
+      "email": "deportes@bancoprovincia.com.ar",
+      "instagram": "@bp.hockey",
+      "divisiones": ["Caballeros A", "Damas A"],
+      "color": "#0073e6"
+    },
+    {
+      "id": "san-martin",
+      "nombre": "San Martín",
+      "ciudad": "San Martín",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. San Martín 3000, San Martín",
+      "telefono": "+54 11 4751-9900",
+      "email": "sanmartin@clubsm.com.ar",
+      "instagram": "@csanmartin.hockey",
+      "divisiones": ["Caballeros A", "Damas A", "Caballeros B"],
+      "color": "#00a651"
+    },
+    {
+      "id": "gebA",
+      "nombre": "GEBA",
+      "ciudad": "Buenos Aires",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. Del Libertador 6600, CABA",
+      "telefono": "+54 11 4781-1122",
+      "email": "hockey@geba.com.ar",
+      "instagram": "@geba_oficial",
+      "divisiones": ["Damas A"],
+      "color": "#e30613"
+    },
+    {
+      "id": "lomas",
+      "nombre": "Lomas",
+      "ciudad": "Lomas de Zamora",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. Hipólito Yrigoyen 8200, Lomas de Zamora",
+      "telefono": "+54 11 4240-3344",
+      "email": "lomas.hockey@clubelomas.com.ar",
+      "instagram": "@clublomas.hockey",
+      "divisiones": ["Caballeros A", "Damas A", "Caballeros B", "Damas B"],
+      "color": "#ff6b00"
+    },
+    {
+      "id": "s-a-g",
+      "nombre": "S.A.G.",
+      "ciudad": "San Isidro",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. del Libertador 14000, San Isidro",
+      "telefono": "+54 11 4791-2233",
+      "email": "sag@sagclub.com.ar",
+      "instagram": "@sagclub.hockey",
+      "divisiones": ["Caballeros A"],
+      "color": "#6b4226"
+    },
+    {
+      "id": "s-barbara",
+      "nombre": "S. Bárbara",
+      "ciudad": "San Isidro",
+      "cancha": "Cancha Principal",
+      "direccion": "Av. del Libertador 14500, San Isidro",
+      "telefono": "+54 11 4792-4455",
+      "email": "sb@sbarbara.com.ar",
+      "instagram": "@sbarbarahockey",
+      "divisiones": ["Caballeros A", "Caballeros B"],
+      "color": "#2d5a27"
+    }
+  ]
+}

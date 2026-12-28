@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="claude:search" content="Hockey Plus — Contacto de la comunidad de hockey sobre césped en Argentina.">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="Contactá a la comunidad Hockey Plus para sumar tu club, provincia o sugerencias.">
+  <meta property="og:title" content="Hockey Plus — Contacto">
+  <meta property="og:description" content="Contactá a la comunidad Hockey Plus para sumar tu club, provincia o sugerencias.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hockey-plus.com.ar/contacto.html">
+  <meta property="og:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hockey Plus — Contacto">
+  <meta name="twitter:description" content="Contactá a la comunidad Hockey Plus para sumar tu club, provincia o sugerencias.">
+  <meta name="twitter:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <meta name="theme-color" content="#0b7655">
+  <title>Hockey Plus — Contacto</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Hockey Plus — Contacto",
+      "description": "Contactá a la comunidad Hockey Plus para sumar tu club, provincia o sugerencias.",
+      "url": "https://hockey-plus.com.ar/contacto.html",
+      "inLanguage": "es-AR",
+      "isPartOf": {
+        "@type": "Website",
+        "name": "Hockey Plus",
+        "url": "https://hockey-plus.com.ar/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Hockey Plus",
+          "url": "https://hockey-plus.com.ar/",
+          "logo": "https://hockey-plus.com.ar/icons/icon.svg"
+        }
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://hockey-plus.com.ar/buscador.html?q={search_term}",
+        "query-input": "required name=search_term"
+      }
+    }
+  </script>
+  </head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="nav-row">
+        <div class="brand" aria-label="Hockey Plus, hockey sobre césped en Buenos Aires">
+          <div class="mark" aria-hidden="true">H+</div>
+          <div>
+            <div class="brand-name">Hockey <span>Plus</span></div>
+            <div class="brand-sub">Comunidad de hockey · Argentina</div>
+          </div>
+        </div>
+
+        <label for="province-select" class="nav-label">Provincia</label>
+        <select id="province-select" class="province-select" aria-label="Seleccionar provincia">
+          <option value="buenos-aires">Buenos Aires</option>
+          <option value="cordoba">Córdoba</option>
+          <option value="santa-fe">Santa Fe</option>
+          <option value="mendoza">Mendoza</option>
+        </select>
+
+        <a href="index.html" class="nav-btn">Resultados</a>
+        <a href="noticias.html" class="nav-btn">Noticias</a>
+        <a href="sobre.html" class="nav-btn">Sobre nosotros</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="buscador.html" class="nav-btn">🔍 Buscar</a>
+        <a href="calendario.html" class="nav-btn">📅 Calendario</a>
+        <a href="clubes.html" class="nav-btn">🏟️ Clubes</a>
+        <a href="galeria.html" class="nav-btn">📸 Galería</a>
+        <a href="sumate.html" class="nav-btn">🤝 Sumate</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro/oscuro">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="page-header">
+        <h1>Contactá a la comunidad</h1>
+        <div class="meta">Sumate a Hockey Plus</div>
+      </div>
+
+      <div class="contacto-grid">
+        <div>
+          <form id="contacto-form" class="contacto-form" novalidate>
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="provincia">Tu provincia</label>
+              <select id="provincia" name="provincia">
+                <option value="buenos-aires">Buenos Aires</option>
+                <option value="cordoba">Córdoba</option>
+                <option value="santa-fe">Santa Fe</option>
+                <option value="otra">Otra provincia</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" rows="5" placeholder="Contanos qué buscás, qué club representás o cómo querés sumarte." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Enviar mensaje</button>
+          </form>
+
+          <div id="mensaje-envio" class="mensaje-envio">
+            <strong>¡Mensaje enviado!</strong> Gracias por sumarte a Hockey Plus. Te responderemos a la brevedad.
+          </div>
+        </div>
+
+        <div class="contacto-info">
+          <h3>Sobre el contacto</h3>
+          <p><strong>Hockey Plus es independiente.</strong> No pertenecemos a ninguna federación oficial. Somos una comunidad de jugadoras, jugadores, familias y simpatizantes del hockey sobre césped.</p>
+          <p>Usá este formulario para:</p>
+          <ul>
+            <li>Proponer un nuevo club o provincia</li>
+            <li>Enviar resultados o fechas de tu liga local</li>
+            <li>Consultar sobre cómo publicar tu torneo</li>
+            <li>Dejar sugerencias para mejorar la web</li>
+          </ul>
+          <p><strong>Provincias activas:</strong> Buenos Aires, Córdoba, Santa Fe.<br><strong>Próximas:</strong> Mendoza, Tucumán, Entre Ríos, Salta.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <span class="footer-brand">H+ · Hockey Plus</span>
+      <span>Una comunidad para el hockey sobre césped en Buenos Aires, Córdoba y Santa Fe.</span>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Hockey Plus SW registrado:', reg.scope))
+        .catch((err) => console.log('Hockey Plus SW falló:', err));
+    }
+  </script>
+</body>
+</html>

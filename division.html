@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="Resultados detallados, tabla de posiciones y próximos partidos de una división específica de hockey sobre césped.">
+  <meta property="og:title" content="Hockey Plus — División de hockey sobre césped">
+  <meta property="og:description" content="Resultados detallados, tabla de posiciones y próximos partidos de una división específica de hockey sobre césped.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hockey-plus.com.ar/division.html">
+  <meta property="og:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hockey Plus — División de hockey sobre césped">
+  <meta name="twitter:description" content="Resultados detallados, tabla de posiciones y próximos partidos de una división específica de hockey sobre césped.">
+  <meta name="twitter:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <meta name="theme-color" content="#0b7655">
+  <title>Hockey Plus — División</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Hockey Plus — División de hockey sobre césped",
+      "description": "Resultados detallados, tabla de posiciones y próximos partidos de una división específica de hockey sobre césped.",
+      "url": "https://hockey-plus.com.ar/division.html",
+      "inLanguage": "es-AR",
+      "isPartOf": {
+        "@type": "Website",
+        "name": "Hockey Plus",
+        "url": "https://hockey-plus.com.ar/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Hockey Plus",
+          "url": "https://hockey-plus.com.ar/",
+          "logo": "https://hockey-plus.com.ar/icons/icon.svg"
+        }
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://hockey-plus.com.ar/buscador.html?q={search_term}",
+        "query-input": "required name=search_term"
+      }
+    }
+  </script>
+  </head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="nav-row">
+        <div class="brand" aria-label="Hockey Plus, hockey sobre césped en Buenos Aires">
+          <div class="mark" aria-hidden="true">H+</div>
+          <div>
+            <div class="brand-name">Hockey <span>Plus</span></div>
+            <div class="brand-sub">Comunidad de hockey · Argentina</div>
+          </div>
+        </div>
+
+        <label for="province-select" class="nav-label">Provincia</label>
+        <select id="province-select" class="province-select" aria-label="Seleccionar provincia">
+          <option value="buenos-aires">Buenos Aires</option>
+          <option value="cordoba">Córdoba</option>
+          <option value="santa-fe">Santa Fe</option>
+          <option value="mendoza">Mendoza</option>
+        </select>
+
+        <a href="index.html" class="nav-btn">Todas las divisiones</a>
+        <a href="noticias.html" class="nav-btn">Noticias</a>
+        <a href="contacto.html" class="nav-btn">Contacto</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="buscador.html" class="nav-btn">🔍 Buscar</a>
+        <a href="calendario.html" class="nav-btn">📅 Calendario</a>
+        <a href="clubes.html" class="nav-btn">🏟️ Clubes</a>
+        <a href="galeria.html" class="nav-btn">📸 Galería</a>
+        <a href="sumate.html" class="nav-btn">🤝 Sumate</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro/oscuro">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="division-tabs" id="division-tabs" role="tablist" aria-label="Divisiones"></div>
+
+      <section aria-labelledby="competition-title">
+        <div class="competition">
+          <div>
+            <h2 id="competition-title">División</h2>
+            <p id="competition-sub"></p>
+          </div>
+          <div class="round-pill" id="round-pill"></div>
+        </div>
+
+        <div class="results" role="list" aria-label="Resultados de la fecha">
+          <div class="results-head" id="results-head" aria-hidden="true">
+            <span>Fecha</span><span>Local</span><span>Goles</span><span>Visitante</span><span>Fecha</span>
+          </div>
+          <div id="results-list"></div>
+        </div>
+
+        <div class="standings" id="standings">
+          <div class="standings-head" id="standings-head" aria-hidden="true">
+            <span>#</span><span>Club</span><span>PJ</span><span>PG</span><span>PE</span><span>PP</span><span>GF</span><span>GC</span><span>DG</span><span>PTS</span>
+          </div>
+          <div id="standings-list"></div>
+        </div>
+
+        <div class="upcoming" id="upcoming">
+          <div class="upcoming-head" id="upcoming-head" aria-hidden="true">
+            <span>Fecha</span><span>Local</span><span></span><span>Visitante</span><span>Cancha · Jornada</span>
+          </div>
+          <div id="upcoming-list"></div>
+        </div>
+
+        <div class="source-row">
+          <p>Datos de la comunidad Hockey Plus. Verificá los resultados en la fuente oficial antes de compartirlos como definitivos.</p>
+        </div>
+      </section>
+
+      <aside class="independent">
+        <span aria-hidden="true">ⓘ</span>
+        <p id="independencia-text"></p>
+      </aside>
+    </main>
+
+    <footer>
+      <span class="footer-brand">H+ · Hockey Plus</span>
+      <span>Una comunidad para el hockey sobre césped en Buenos Aires, Córdoba y Santa Fe.</span>
+    </footer>
+  </div>
+
+  <div id="loader" class="loading">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Cargando división…</p>
+  </div>
+
+  <div id="error" class="error" hidden></div>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Hockey Plus SW registrado:', reg.scope))
+        .catch((err) => console.log('Hockey Plus SW falló:', err));
+    }
+  </script>
+</body>
+</html>

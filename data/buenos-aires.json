@@ -1,0 +1,209 @@
+{
+  "provincia": "Buenos Aires",
+  "region": "AMBA",
+  "temporada": 2026,
+  "notaIndependencia": "Sitio independiente y comunitario. No está afiliado a AHBA ni a ninguna entidad oficial. Los nombres de clubes, torneos y resultados se muestran con fines informativos y se atribuyen a la fuente vinculada.",
+  "divisiones": [
+    {
+      "id": "caballeros-a",
+      "nombre": "Caballeros A",
+      "subtitulo": "Primera A · Masculino",
+      "fechaActual": "Fecha 26",
+      "partidos": [
+        { "fecha": "Dom", "hora": "16:00", "local": "DUCLO", "visitante": "S.A.G.", "golesLocal": 6, "golesVisitante": 2, "jornada": "26", "fechaPartido": "25 oct" },
+        { "fecha": "Dom", "hora": "16:00", "local": "BCO. PROVINCIA", "visitante": "HURLING", "golesLocal": 3, "golesVisitante": 3, "jornada": "26", "fechaPartido": "25 oct" },
+        { "fecha": "Dom", "hora": "16:00", "local": "U. LA PLATA", "visitante": "CIUDAD", "golesLocal": 3, "golesVisitante": 3, "jornada": "26", "fechaPartido": "25 oct" },
+        { "fecha": "Dom", "hora": "15:30", "local": "S. BARBARA", "visitante": "SAN FERNANDO", "golesLocal": 2, "golesVisitante": 4, "jornada": "26", "fechaPartido": "25 oct" },
+        { "fecha": "Dom", "hora": "16:00", "local": "G. Y ESGRIMA", "visitante": "MITRE", "golesLocal": 4, "golesVisitante": 5, "jornada": "26", "fechaPartido": "25 oct" },
+        { "fecha": "Dom", "hora": "16:00", "local": "CIUDAD B", "visitante": "QUILMES", "golesLocal": 2, "golesVisitante": 4, "jornada": "26", "fechaPartido": "25 oct" },
+        { "fecha": "Dom", "hora": "16:00", "local": "LOMAS", "visitante": "SAN MARTÍN", "golesLocal": 1, "golesVisitante": 3, "jornada": "26", "fechaPartido": "25 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN FERNANDO", "PJ": 25, "PG": 18, "PE": 4, "PP": 3, "GF": 68, "GC": 24, "DG": 44, "PTS": 58 },
+        { "club": "MITRE", "PJ": 25, "PG": 17, "PE": 5, "PP": 3, "GF": 61, "GC": 29, "DG": 32, "PTS": 56 },
+        { "club": "DUCLO", "PJ": 25, "PG": 16, "PE": 6, "PP": 3, "GF": 59, "GC": 31, "DG": 28, "PTS": 54 },
+        { "club": "HURLING", "PJ": 25, "PG": 15, "PE": 5, "PP": 5, "GF": 52, "GC": 38, "DG": 14, "PTS": 50 },
+        { "club": "QUILMES", "PJ": 25, "PG": 14, "PE": 4, "PP": 7, "GF": 48, "GC": 41, "DG": 7, "PTS": 46 },
+        { "club": "CIUDAD", "PJ": 25, "PG": 12, "PE": 6, "PP": 7, "GF": 45, "GC": 39, "DG": 6, "PTS": 42 },
+        { "club": "BCO. PROVINCIA", "PJ": 25, "PG": 10, "PE": 8, "PP": 7, "GF": 40, "GC": 36, "DG": 4, "PTS": 38 },
+        { "club": "SAN MARTÍN", "PJ": 25, "PG": 9, "PE": 7, "PP": 9, "GF": 37, "GC": 44, "DG": -7, "PTS": 34 },
+        { "club": "G. Y ESGRIMA", "PJ": 25, "PG": 8, "PE": 5, "PP": 12, "GF": 33, "GC": 47, "DG": -14, "PTS": 29 },
+        { "club": "U. LA PLATA", "PJ": 25, "PG": 7, "PE": 6, "PP": 12, "GF": 31, "GC": 49, "DG": -18, "PTS": 27 },
+        { "club": "S. BARBARA", "PJ": 25, "PG": 5, "PE": 7, "PP": 13, "GF": 28, "GC": 53, "DG": -25, "PTS": 22 },
+        { "club": "LOMAS", "PJ": 25, "PG": 4, "PE": 6, "PP": 15, "GF": 25, "GC": 58, "DG": -33, "PTS": 18 },
+        { "club": "CIUDAD B", "PJ": 25, "PG": 3, "PE": 5, "PP": 17, "GF": 22, "GC": 61, "DG": -39, "PTS": 14 },
+        { "club": "S.A.G.", "PJ": 25, "PG": 2, "PE": 4, "PP": 19, "GF": 19, "GC": 67, "DG": -48, "PTS": 10 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "15:00", "local": "SAN FERNANDO", "visitante": "MITRE", "cancha": "Cancha Principal", "jornada": "27" },
+        { "fecha": "Sáb", "hora": "17:00", "local": "HURLING", "visitante": "QUILMES", "cancha": "Cancha 2", "jornada": "27" },
+        { "fecha": "Dom", "hora": "10:00", "local": "DUCLO", "visitante": "BCO. PROVINCIA", "cancha": "Cancha Principal", "jornada": "27" },
+        { "fecha": "Dom", "hora": "12:00", "local": "CIUDAD", "visitante": "G. Y ESGRIMA", "cancha": "Cancha 2", "jornada": "27" }
+      ]
+    },
+    {
+      "id": "damas-a",
+      "nombre": "Damas A",
+      "subtitulo": "Primera A · Femenino",
+      "fechaActual": "Fecha 26",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "14:00", "local": "SAN FERNANDO", "visitante": "GEBA", "golesLocal": 3, "golesVisitante": 1, "jornada": "26", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "16:00", "local": "CIUDAD", "visitante": "SAN MARTÍN", "golesLocal": 2, "golesVisitante": 2, "jornada": "26", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "18:00", "local": "HURLING", "visitante": "MITRE", "golesLocal": 1, "golesVisitante": 0, "jornada": "26", "fechaPartido": "24 oct" },
+        { "fecha": "Dom", "hora": "11:00", "local": "QUILMES", "visitante": "DUCLO", "golesLocal": 0, "golesVisitante": 4, "jornada": "26", "fechaPartido": "25 oct" },
+        { "fecha": "Dom", "hora": "13:00", "local": "BCO. PROVINCIA", "visitante": "LOMAS", "golesLocal": 2, "golesVisitante": 1, "jornada": "26", "fechaPartido": "25 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN FERNANDO", "PJ": 24, "PG": 19, "PE": 3, "PP": 2, "GF": 72, "GC": 20, "DG": 52, "PTS": 60 },
+        { "club": "GEBA", "PJ": 24, "PG": 17, "PE": 4, "PP": 3, "GF": 58, "GC": 26, "DG": 32, "PTS": 55 },
+        { "club": "MITRE", "PJ": 24, "PG": 15, "PE": 5, "PP": 4, "GF": 49, "GC": 28, "DG": 21, "PTS": 50 },
+        { "club": "CIUDAD", "PJ": 24, "PG": 14, "PE": 4, "PP": 6, "GF": 44, "GC": 33, "DG": 11, "PTS": 46 },
+        { "club": "DUCLO", "PJ": 24, "PG": 12, "PE": 5, "PP": 7, "GF": 41, "GC": 37, "DG": 4, "PTS": 41 },
+        { "club": "HURLING", "PJ": 24, "PG": 10, "PE": 6, "PP": 8, "GF": 38, "GC": 39, "DG": -1, "PTS": 36 },
+        { "club": "QUILMES", "PJ": 24, "PG": 9, "PE": 5, "PP": 10, "GF": 35, "GC": 42, "DG": -7, "PTS": 32 },
+        { "club": "BCO. PROVINCIA", "PJ": 24, "PG": 7, "PE": 6, "PP": 11, "GF": 30, "GC": 41, "DG": -11, "PTS": 27 },
+        { "club": "SAN MARTÍN", "PJ": 24, "PG": 6, "PE": 4, "PP": 14, "GF": 27, "GC": 48, "DG": -21, "PTS": 22 },
+        { "club": "LOMAS", "PJ": 24, "PG": 3, "PE": 4, "PP": 17, "GF": 19, "GC": 59, "DG": -40, "PTS": 13 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "15:00", "local": "GEBA", "visitante": "CIUDAD", "cancha": "Cancha Principal", "jornada": "27" },
+        { "fecha": "Sáb", "hora": "17:00", "local": "MITRE", "visitante": "DUCLO", "cancha": "Cancha 2", "jornada": "27" },
+        { "fecha": "Dom", "hora": "10:00", "local": "SAN FERNANDO", "visitante": "QUILMES", "cancha": "Cancha Principal", "jornada": "27" }
+      ]
+    },
+    {
+      "id": "caballeros-b",
+      "nombre": "Caballeros B",
+      "subtitulo": "Primera B · Masculino",
+      "fechaActual": "Fecha 22",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "10:00", "local": "BANCO NACION", "visitante": "CURUPAYTÍ", "golesLocal": 2, "golesVisitante": 1, "jornada": "22", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "12:00", "local": "ITUZAINGÓ", "visitante": "SAN ISIDRO", "golesLocal": 1, "golesVisitante": 3, "jornada": "22", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "14:00", "local": "CASBA", "visitante": "SAN VICENTE", "golesLocal": 0, "golesVisitante": 0, "jornada": "22", "fechaPartido": "24 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN ISIDRO", "PJ": 21, "PG": 14, "PE": 4, "PP": 3, "GF": 38, "GC": 19, "DG": 19, "PTS": 46 },
+        { "club": "BANCO NACION", "PJ": 21, "PG": 12, "PE": 5, "PP": 4, "GF": 35, "GC": 22, "DG": 13, "PTS": 41 },
+        { "club": "SAN VICENTE", "PJ": 21, "PG": 11, "PE": 6, "PP": 4, "GF": 32, "GC": 24, "DG": 8, "PTS": 39 },
+        { "club": "ITUZAINGÓ", "PJ": 21, "PG": 9, "PE": 7, "PP": 5, "GF": 29, "GC": 27, "DG": 2, "PTS": 34 },
+        { "club": "CURUPAYTÍ", "PJ": 21, "PG": 8, "PE": 5, "PP": 8, "GF": 26, "GC": 29, "DG": -3, "PTS": 29 },
+        { "club": "CASBA", "PJ": 21, "PG": 5, "PE": 4, "PP": 12, "GF": 21, "GC": 34, "DG": -13, "PTS": 19 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "10:00", "local": "SAN ISIDRO", "visitante": "CURUPAYTÍ", "cancha": "Cancha 3", "jornada": "23" },
+        { "fecha": "Sáb", "hora": "12:00", "local": "BANCO NACION", "visitante": "ITUZAINGÓ", "cancha": "Cancha 3", "jornada": "23" }
+      ]
+    },
+    {
+      "id": "damas-b",
+      "nombre": "Damas B",
+      "subtitulo": "Primera B · Femenino",
+      "fechaActual": "Fecha 22",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "09:00", "local": "SAN VICENTE", "visitante": "LOMAS", "golesLocal": 1, "golesVisitante": 2, "jornada": "22", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "11:00", "local": "ITUZAINGÓ", "visitante": "SAN ISIDRO", "golesLocal": 0, "golesVisitante": 1, "jornada": "22", "fechaPartido": "24 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN ISIDRO", "PJ": 21, "PG": 15, "PE": 3, "PP": 3, "GF": 41, "GC": 15, "DG": 26, "PTS": 48 },
+        { "club": "LOMAS", "PJ": 21, "PG": 12, "PE": 4, "PP": 5, "GF": 34, "GC": 21, "DG": 13, "PTS": 40 },
+        { "club": "ITUZAINGÓ", "PJ": 21, "PG": 10, "PE": 6, "PP": 5, "GF": 28, "GC": 22, "DG": 6, "PTS": 36 },
+        { "club": "SAN VICENTE", "PJ": 21, "PG": 9, "PE": 5, "PP": 7, "GF": 25, "GC": 26, "DG": -1, "PTS": 32 },
+        { "club": "BANCO NACION", "PJ": 21, "PG": 7, "PE": 4, "PP": 10, "GF": 22, "GC": 28, "DG": -6, "PTS": 25 },
+        { "club": "CURUPAYTÍ", "PJ": 21, "PG": 2, "PE": 3, "PP": 16, "GF": 12, "GC": 41, "DG": -29, "PTS": 9 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "09:00", "local": "SAN ISIDRO", "visitante": "LOMAS", "cancha": "Cancha 4", "jornada": "23" },
+        { "fecha": "Sáb", "hora": "11:00", "local": "ITUZAINGÓ", "visitante": "SAN VICENTE", "cancha": "Cancha 4", "jornada": "23" }
+      ]
+    },
+    {
+      "id": "caballeros-c",
+      "nombre": "Caballeros C",
+      "subtitulo": "Primera C · Masculino",
+      "fechaActual": "Fecha 18",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "09:00", "local": "SAN MARTÍN B", "visitante": "QUESERA", "golesLocal": 3, "golesVisitante": 1, "jornada": "18", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "11:00", "local": "BANCO PROVINCIA B", "visitante": "LUJÁN", "golesLocal": 2, "golesVisitante": 2, "jornada": "18", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "13:00", "local": "ITUZAINGÓ B", "visitante": "CASBA B", "golesLocal": 0, "golesVisitante": 1, "jornada": "18", "fechaPartido": "24 oct" }
+      ],
+      "posiciones": [
+        { "club": "QUESERA", "PJ": 17, "PG": 11, "PE": 3, "PP": 3, "GF": 29, "GC": 14, "DG": 15, "PTS": 36 },
+        { "club": "SAN MARTÍN B", "PJ": 17, "PG": 10, "PE": 4, "PP": 3, "GF": 27, "GC": 16, "DG": 11, "PTS": 34 },
+        { "club": "LUJÁN", "PJ": 17, "PG": 9, "PE": 5, "PP": 3, "GF": 25, "GC": 18, "DG": 7, "PTS": 32 },
+        { "club": "BANCO PROVINCIA B", "PJ": 17, "PG": 7, "PE": 6, "PP": 4, "GF": 22, "GC": 20, "DG": 2, "PTS": 27 },
+        { "club": "CASBA B", "PJ": 17, "PG": 6, "PE": 4, "PP": 7, "GF": 19, "GC": 23, "DG": -4, "PTS": 22 },
+        { "club": "ITUZAINGÓ B", "PJ": 17, "PG": 4, "PE": 3, "PP": 10, "GF": 15, "GC": 26, "DG": -11, "PTS": 15 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "09:00", "local": "QUESERA", "visitante": "CASBA B", "cancha": "Cancha 5", "jornada": "19" },
+        { "fecha": "Sáb", "hora": "11:00", "local": "LUJÁN", "visitante": "ITUZAINGÓ B", "cancha": "Cancha 5", "jornada": "19" }
+      ]
+    },
+    {
+      "id": "damas-c",
+      "nombre": "Damas C",
+      "subtitulo": "Primera C · Femenino",
+      "fechaActual": "Fecha 18",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "10:00", "local": "SAN ISIDRO B", "visitante": "GEBA B", "golesLocal": 1, "golesVisitante": 0, "jornada": "18", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "12:00", "local": "QUILMES B", "visitante": "LOMAS B", "golesLocal": 1, "golesVisitante": 1, "jornada": "18", "fechaPartido": "24 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN ISIDRO B", "PJ": 17, "PG": 12, "PE": 2, "PP": 3, "GF": 31, "GC": 12, "DG": 19, "PTS": 38 },
+        { "club": "GEBA B", "PJ": 17, "PG": 10, "PE": 4, "PP": 3, "GF": 28, "GC": 15, "DG": 13, "PTS": 34 },
+        { "club": "QUILMES B", "PJ": 17, "PG": 8, "PE": 5, "PP": 4, "GF": 24, "GC": 18, "DG": 6, "PTS": 29 },
+        { "club": "LOMAS B", "PJ": 17, "PG": 6, "PE": 4, "PP": 7, "GF": 20, "GC": 22, "DG": -2, "PTS": 22 },
+        { "club": "MITRE B", "PJ": 17, "PG": 5, "PE": 3, "PP": 9, "GF": 16, "GC": 25, "DG": -9, "PTS": 18 },
+        { "club": "DUCLO B", "PJ": 17, "PG": 2, "PE": 2, "PP": 13, "GF": 10, "GC": 31, "DG": -21, "PTS": 8 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "10:00", "local": "GEBA B", "visitante": "LOMAS B", "cancha": "Cancha 6", "jornada": "19" },
+        { "fecha": "Sáb", "hora": "12:00", "local": "SAN ISIDRO B", "visitante": "MITRE B", "cancha": "Cancha 6", "jornada": "19" }
+      ]
+    },
+    {
+      "id": "sub19-masculino",
+      "nombre": "Sub-19 Masculino",
+      "subtitulo": "Inferiores · Masculino",
+      "fechaActual": "Fecha 15",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "09:00", "local": "SAN FERNANDO Sub-19", "visitante": "MITRE Sub-19", "golesLocal": 2, "golesVisitante": 1, "jornada": "15", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "11:00", "local": "DUCLO Sub-19", "visitante": "HURLING Sub-19", "golesLocal": 1, "golesVisitante": 1, "jornada": "15", "fechaPartido": "24 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN FERNANDO Sub-19", "PJ": 14, "PG": 10, "PE": 3, "PP": 1, "GF": 34, "GC": 12, "DG": 22, "PTS": 33 },
+        { "club": "MITRE Sub-19", "PJ": 14, "PG": 9, "PE": 2, "PP": 3, "GF": 31, "GC": 14, "DG": 17, "PTS": 29 },
+        { "club": "DUCLO Sub-19", "PJ": 14, "PG": 7, "PE": 4, "PP": 3, "GF": 26, "GC": 18, "DG": 8, "PTS": 25 },
+        { "club": "HURLING Sub-19", "PJ": 14, "PG": 6, "PE": 3, "PP": 5, "GF": 22, "GC": 20, "DG": 2, "PTS": 21 },
+        { "club": "QUILMES Sub-19", "PJ": 14, "PG": 5, "PE": 2, "PP": 7, "GF": 18, "GC": 24, "DG": -6, "PTS": 17 },
+        { "club": "LOMAS Sub-19", "PJ": 14, "PG": 1, "PE": 1, "PP": 12, "GF": 8, "GC": 35, "DG": -27, "PTS": 4 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "09:00", "local": "SAN FERNANDO Sub-19", "visitante": "QUILMES Sub-19", "cancha": "Cancha 7", "jornada": "16" },
+        { "fecha": "Sáb", "hora": "11:00", "local": "DUCLO Sub-19", "visitante": "MITRE Sub-19", "cancha": "Cancha 7", "jornada": "16" }
+      ]
+    },
+    {
+      "id": "sub19-femenino",
+      "nombre": "Sub-19 Femenino",
+      "subtitulo": "Inferiores · Femenino",
+      "fechaActual": "Fecha 15",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "10:00", "local": "GEBA Sub-19", "visitante": "SAN FERNANDO Sub-19", "golesLocal": 0, "golesVisitante": 3, "jornada": "15", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "12:00", "local": "CIUDAD Sub-19", "visitante": "HURLING Sub-19", "golesLocal": 2, "golesVisitante": 2, "jornada": "15", "fechaPartido": "24 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN FERNANDO Sub-19", "PJ": 14, "PG": 11, "PE": 2, "PP": 1, "GF": 38, "GC": 10, "DG": 28, "PTS": 35 },
+        { "club": "GEBA Sub-19", "PJ": 14, "PG": 9, "PE": 2, "PP": 3, "GF": 32, "GC": 14, "DG": 18, "PTS": 29 },
+        { "club": "CIUDAD Sub-19", "PJ": 14, "PG": 8, "PE": 3, "PP": 3, "GF": 29, "GC": 16, "DG": 13, "PTS": 27 },
+        { "club": "HURLING Sub-19", "PJ": 14, "PG": 5, "PE": 4, "PP": 5, "GF": 21, "GC": 22, "DG": -1, "PTS": 19 },
+        { "club": "MITRE Sub-19", "PJ": 14, "PG": 4, "PE": 2, "PP": 8, "GF": 17, "GC": 28, "DG": -11, "PTS": 14 },
+        { "club": "QUILMES Sub-19", "PJ": 14, "PG": 0, "PE": 1, "PP": 13, "GF": 6, "GC": 41, "DG": -35, "PTS": 1 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "10:00", "local": "GEBA Sub-19", "visitante": "CIUDAD Sub-19", "cancha": "Cancha 8", "jornada": "16" },
+        { "fecha": "Sáb", "hora": "12:00", "local": "SAN FERNANDO Sub-19", "visitante": "HURLING Sub-19", "cancha": "Cancha 8", "jornada": "16" }
+      ]
+    }
+  ]
+}

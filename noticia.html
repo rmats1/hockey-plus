@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="Noticia destacada de la comunidad de hockey sobre césped en Argentina.">
+  <meta property="og:title" content="Hockey Plus — Noticia de hockey sobre césped">
+  <meta property="og:description" content="Noticia destacada de la comunidad de hockey sobre césped en Argentina.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://hockey-plus.com.ar/noticia.html">
+  <meta property="og:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hockey Plus — Noticia de hockey sobre césped">
+  <meta name="twitter:description" content="Noticia destacada de la comunidad de hockey sobre césped en Argentina.">
+  <meta name="twitter:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <meta name="theme-color" content="#0b7655">
+  <title>Hockey Plus — Noticia</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Hockey Plus — Noticia de hockey sobre césped",
+      "description": "Noticia destacada de la comunidad de hockey sobre césped en Argentina.",
+      "url": "https://hockey-plus.com.ar/noticia.html",
+      "inLanguage": "es-AR",
+      "isPartOf": {
+        "@type": "Website",
+        "name": "Hockey Plus",
+        "url": "https://hockey-plus.com.ar/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Hockey Plus",
+          "url": "https://hockey-plus.com.ar/",
+          "logo": "https://hockey-plus.com.ar/icons/icon.svg"
+        }
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://hockey-plus.com.ar/buscador.html?q={search_term}",
+        "query-input": "required name=search_term"
+      }
+    }
+  </script>
+  </head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="nav-row">
+        <div class="brand" aria-label="Hockey Plus, hockey sobre césped en Buenos Aires">
+          <div class="mark" aria-hidden="true">H+</div>
+          <div>
+            <div class="brand-name">Hockey <span>Plus</span></div>
+            <div class="brand-sub">Comunidad de hockey · Argentina</div>
+          </div>
+        </div>
+
+        <label for="province-select" class="nav-label">Provincia</label>
+        <select id="province-select" class="province-select" aria-label="Seleccionar provincia">
+          <option value="buenos-aires">Buenos Aires</option>
+          <option value="cordoba">Córdoba</option>
+          <option value="santa-fe">Santa Fe</option>
+          <option value="mendoza">Mendoza</option>
+        </select>
+
+        <a href="index.html" class="nav-btn">Resultados</a>
+        <a href="noticias.html" class="nav-btn">Noticias</a>
+        <a href="contacto.html" class="nav-btn">Contacto</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="buscador.html" class="nav-btn">🔍 Buscar</a>
+        <a href="calendario.html" class="nav-btn">📅 Calendario</a>
+        <a href="clubes.html" class="nav-btn">🏟️ Clubes</a>
+        <a href="galeria.html" class="nav-btn">📸 Galería</a>
+        <a href="sumate.html" class="nav-btn">🤝 Sumate</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro/oscuro">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div id="loader" class="loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Cargando noticia…</p>
+      </div>
+
+      <div id="error" class="error" hidden></div>
+
+      <div id="noticia-contenido" hidden></div>
+    </main>
+
+    <footer>
+      <span class="footer-brand">H+ · Hockey Plus</span>
+      <span>Una comunidad para el hockey sobre césped en Buenos Aires, Córdoba y Santa Fe.</span>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Hockey Plus SW registrado:', reg.scope))
+        .catch((err) => console.log('Hockey Plus SW falló:', err));
+    }
+  </script>
+</body>
+</html>

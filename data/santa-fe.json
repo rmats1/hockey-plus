@@ -1,0 +1,54 @@
+{
+  "provincia": "Santa Fe",
+  "region": "Litoral",
+  "temporada": 2026,
+  "notaIndependencia": "Sitio independiente y comunitario de Santa Fe. No está afiliado a ninguna entidad oficial. Los nombres de clubes, torneos y resultados se muestran con fines informativos.",
+  "divisiones": [
+    {
+      "id": "caballeros-a",
+      "nombre": "Caballeros A",
+      "subtitulo": "Primera · Masculino",
+      "fechaActual": "Fecha 10",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "15:30", "local": "UNIVERSITARIO", "visitante": "ATLÉTICO ROSARIO", "golesLocal": 3, "golesVisitante": 2, "jornada": "10", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "17:30", "local": "NEWELL'S", "visitante": "CENTRAL CÓRDOBA SF", "golesLocal": 1, "golesVisitante": 1, "jornada": "10", "fechaPartido": "24 oct" },
+        { "fecha": "Dom", "hora": "10:30", "local": "UNIÓN", "visitante": "COLÓN", "golesLocal": 2, "golesVisitante": 0, "jornada": "10", "fechaPartido": "25 oct" }
+      ],
+      "posiciones": [
+        { "club": "UNIVERSITARIO", "PJ": 9, "PG": 7, "PE": 1, "PP": 1, "GF": 24, "GC": 9, "DG": 15, "PTS": 22 },
+        { "club": "UNIÓN", "PJ": 9, "PG": 6, "PE": 2, "PP": 1, "GF": 20, "GC": 8, "DG": 12, "PTS": 20 },
+        { "club": "NEWELL'S", "PJ": 9, "PG": 5, "PE": 2, "PP": 2, "GF": 18, "GC": 11, "DG": 7, "PTS": 17 },
+        { "club": "COLÓN", "PJ": 9, "PG": 4, "PE": 3, "PP": 2, "GF": 15, "GC": 14, "DG": 1, "PTS": 15 },
+        { "club": "ATLÉTICO ROSARIO", "PJ": 9, "PG": 3, "PE": 2, "PP": 4, "GF": 13, "GC": 16, "DG": -3, "PTS": 11 },
+        { "club": "CENTRAL CÓRDOBA SF", "PJ": 9, "PG": 0, "PE": 2, "PP": 7, "GF": 6, "GC": 25, "DG": -19, "PTS": 2 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "15:30", "local": "NEWELL'S", "visitante": "ATLÉTICO ROSARIO", "cancha": "Cancha Principal", "jornada": "11" },
+        { "fecha": "Dom", "hora": "10:30", "local": "UNIÓN", "visitante": "CENTRAL CÓRDOBA SF", "cancha": "Cancha 2", "jornada": "11" }
+      ]
+    },
+    {
+      "id": "damas-a",
+      "nombre": "Damas A",
+      "subtitulo": "Primera · Femenino",
+      "fechaActual": "Fecha 10",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "14:30", "local": "UNIVERSITARIO", "visitante": "UNIÓN", "golesLocal": 2, "golesVisitante": 1, "jornada": "10", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "16:30", "local": "NEWELL'S", "visitante": "COLÓN", "golesLocal": 0, "golesVisitante": 0, "jornada": "10", "fechaPartido": "24 oct" },
+        { "fecha": "Dom", "hora": "11:30", "local": "ATLÉTICO ROSARIO", "visitante": "CENTRAL CÓRDOBA SF", "golesLocal": 3, "golesVisitante": 1, "jornada": "10", "fechaPartido": "25 oct" }
+      ],
+      "posiciones": [
+        { "club": "UNIVERSITARIO", "PJ": 9, "PG": 8, "PE": 0, "PP": 1, "GF": 26, "GC": 7, "DG": 19, "PTS": 24 },
+        { "club": "UNIÓN", "PJ": 9, "PG": 6, "PE": 1, "PP": 2, "GF": 21, "GC": 9, "DG": 12, "PTS": 19 },
+        { "club": "NEWELL'S", "PJ": 9, "PG": 5, "PE": 2, "PP": 2, "GF": 19, "GC": 10, "DG": 9, "PTS": 17 },
+        { "club": "COLÓN", "PJ": 9, "PG": 4, "PE": 3, "PP": 2, "GF": 16, "GC": 13, "DG": 3, "PTS": 15 },
+        { "club": "ATLÉTICO ROSARIO", "PJ": 9, "PG": 3, "PE": 1, "PP": 5, "GF": 12, "GC": 18, "DG": -6, "PTS": 10 },
+        { "club": "CENTRAL CÓRDOBA SF", "PJ": 9, "PG": 0, "PE": 1, "PP": 8, "GF": 5, "GC": 26, "DG": -21, "PTS": 1 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "14:30", "local": "COLÓN", "visitante": "ATLÉTICO ROSARIO", "cancha": "Cancha Principal", "jornada": "11" },
+        { "fecha": "Dom", "hora": "11:30", "local": "UNIVERSITARIO", "visitante": "NEWELL'S", "cancha": "Cancha 2", "jornada": "11" }
+      ]
+    }
+  ]
+}

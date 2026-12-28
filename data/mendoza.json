@@ -1,0 +1,54 @@
+{
+  "provincia": "Mendoza",
+  "region": "Cuyo",
+  "temporada": 2026,
+  "notaIndependencia": "Sitio independiente y comunitario de Mendoza. No está afiliado a ninguna entidad oficial. Los nombres de clubes, torneos y resultados se muestran con fines informativos.",
+  "divisiones": [
+    {
+      "id": "caballeros-a",
+      "nombre": "Caballeros A",
+      "subtitulo": "Primera · Masculino",
+      "fechaActual": "Fecha 10",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "15:00", "local": "GODOY CRUZ", "visitante": "INDEPENDIENTE", "golesLocal": 3, "golesVisitante": 1, "jornada": "10", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "17:00", "local": "MENDOZA RC", "visitante": "UNIVERSIDAD", "golesLocal": 2, "golesVisitante": 2, "jornada": "10", "fechaPartido": "24 oct" },
+        { "fecha": "Dom", "hora": "10:00", "local": "SAN MARTÍN MZA", "visitante": "IMBESÍ", "golesLocal": 4, "golesVisitante": 0, "jornada": "10", "fechaPartido": "25 oct" }
+      ],
+      "posiciones": [
+        { "club": "GODOY CRUZ", "PJ": 9, "PG": 7, "PE": 1, "PP": 1, "GF": 24, "GC": 8, "DG": 16, "PTS": 22 },
+        { "club": "MENDOZA RC", "PJ": 9, "PG": 6, "PE": 2, "PP": 1, "GF": 21, "GC": 9, "DG": 12, "PTS": 20 },
+        { "club": "INDEPENDIENTE", "PJ": 9, "PG": 5, "PE": 3, "PP": 1, "GF": 18, "GC": 12, "DG": 6, "PTS": 18 },
+        { "club": "SAN MARTÍN MZA", "PJ": 9, "PG": 4, "PE": 2, "PP": 3, "GF": 16, "GC": 14, "DG": 2, "PTS": 14 },
+        { "club": "UNIVERSIDAD", "PJ": 9, "PG": 3, "PE": 2, "PP": 4, "GF": 13, "GC": 16, "DG": -3, "PTS": 11 },
+        { "club": "IMBESÍ", "PJ": 9, "PG": 0, "PE": 0, "PP": 9, "GF": 5, "GC": 32, "DG": -27, "PTS": 0 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "15:00", "local": "INDEPENDIENTE", "visitante": "UNIVERSIDAD", "cancha": "Cancha Principal", "jornada": "11" },
+        { "fecha": "Dom", "hora": "10:00", "local": "MENDOZA RC", "visitante": "IMBESÍ", "cancha": "Cancha 2", "jornada": "11" }
+      ]
+    },
+    {
+      "id": "damas-a",
+      "nombre": "Damas A",
+      "subtitulo": "Primera · Femenino",
+      "fechaActual": "Fecha 10",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "14:00", "local": "GODOY CRUZ", "visitante": "INDEPENDIENTE", "golesLocal": 1, "golesVisitante": 0, "jornada": "10", "fechaPartido": "24 oct" },
+        { "fecha": "Sáb", "hora": "16:00", "local": "MENDOZA RC", "visitante": "UNIVERSIDAD", "golesLocal": 2, "golesVisitante": 2, "jornada": "10", "fechaPartido": "24 oct" },
+        { "fecha": "Dom", "hora": "11:00", "local": "SAN MARTÍN MZA", "visitante": "IMBESÍ", "golesLocal": 3, "golesVisitante": 1, "jornada": "10", "fechaPartido": "25 oct" }
+      ],
+      "posiciones": [
+        { "club": "GODOY CRUZ", "PJ": 9, "PG": 8, "PE": 0, "PP": 1, "GF": 26, "GC": 6, "DG": 20, "PTS": 24 },
+        { "club": "MENDOZA RC", "PJ": 9, "PG": 7, "PE": 1, "PP": 1, "GF": 23, "GC": 8, "DG": 15, "PTS": 22 },
+        { "club": "INDEPENDIENTE", "PJ": 9, "PG": 5, "PE": 2, "PP": 2, "GF": 17, "GC": 11, "DG": 6, "PTS": 17 },
+        { "club": "SAN MARTÍN MZA", "PJ": 9, "PG": 4, "PE": 1, "PP": 4, "GF": 15, "GC": 13, "DG": 2, "PTS": 13 },
+        { "club": "UNIVERSIDAD", "PJ": 9, "PG": 2, "PE": 2, "PP": 5, "GF": 11, "GC": 17, "DG": -6, "PTS": 8 },
+        { "club": "IMBESÍ", "PJ": 9, "PG": 0, "PE": 0, "PP": 9, "GF": 4, "GC": 30, "DG": -26, "PTS": 0 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "14:00", "local": "INDEPENDIENTE", "visitante": "UNIVERSIDAD", "cancha": "Cancha Principal", "jornada": "11" },
+        { "fecha": "Dom", "hora": "11:00", "local": "MENDOZA RC", "visitante": "IMBESÍ", "cancha": "Cancha 2", "jornada": "11" }
+      ]
+    }
+  ]
+}
