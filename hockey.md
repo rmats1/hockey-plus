@@ -15,6 +15,7 @@ hockey-plus-proyecto/
 ├── index.html              # Resultados + selector de provincia
 ├── club.html               # Detalle de un club (?id=&provincia=) — NUEVO
 ├── division.html           # Detalle de una división (?provincia=&division=)
+├── goleo.html              # Estadísticas de goleo por división — NUEVO
 ├── noticia.html            # Detalle de noticia (?id=&provincia=)
 ├── noticias.html           # Listado de noticias
 ├── buscador.html           # Buscar partidos por club
@@ -68,7 +69,9 @@ Deben pasar 35/35 pruebas sin errores.
 3. **Agregar provincia Mendoza**: `data/mendoza.json` con 2 divisiones, opción en `<select>` de los 11 HTMLs, registro en `PROVINCIAS` de `js/app.js`
 4. **Página por club**: `club.html?id=...` con detalle completo y partidos del club
 5. **Conectar formularios a backend real** (Formspree): `contacto.html` y `sumate.html` ya tienen `action` con endpoint de Formspree y `js/app.js` envía via `fetch`. **Pendiente:** crear cuenta en [formspree.io](https://formspree.io), obtener los IDs de endpoint y reemplazarlos en los HTML (`TU_ID_FORMULARIO_CONTACTO` y `TU_ID_FORMULARIO_SUMAte`).
-6. **Estadísticas de goleo**: máximos anotadores por división.
+6. **Estadísticas de goleo**: `goleo.html` con tabla de máximos anotadores por división (GF, GC, DG, promedio por partido). Funciones `calcularGoleadores()` y `renderGoleadores()` en `js/app.js`. Enlace en el nav de todas las páginas.
+
+### Medio plazo
 7. **Temporadas anteriores**: 2025, 2024 para comparar.
 
 ### Técnico / despliegue

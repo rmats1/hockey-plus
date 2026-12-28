@@ -20,6 +20,7 @@ const IS_CONTACTO = PATH.includes('contacto.html');
 const IS_CLUBES = PATH.includes('clubes.html');
 const IS_GALERIA = PATH.includes('galeria.html');
 const IS_SUMAte = PATH.includes('sumate.html');
+const IS_GOLEO = PATH.includes('goleo.html');
 const IS_CLUB_DETALLE = PATH.includes('club.html');
 
 const state = {
@@ -31,6 +32,8 @@ const state = {
   searchQuery: '',
   clubFilter: '',
   galeriaFiltro: 'todos',
+  goleoProvincia: 'buenos-aires',
+  goleoDivisionId: null,
 };
 
 const els = {};
@@ -89,6 +92,17 @@ function initSelectors() {
     els.sumateForm = document.getElementById('sumate-form');
     els.sumateClubSelect = document.getElementById('club');
     els.mensajeEnvio = document.getElementById('mensaje-envio');
+  }
+
+  if (IS_GOLEO) {
+    els.provinceSelect = document.getElementById('province-select');
+    els.divisionSelect = document.getElementById('division-select');
+    els.goleoLoader = document.getElementById('goleo-loader');
+    els.goleoError = document.getElementById('goleo-error');
+    els.goleoContent = document.getElementById('goleo-content');
+    els.goleoTableBody = document.getElementById('goleo-table-body');
+    els.goleoDivisionTitle = document.getElementById('goleo-division-title');
+    els.goleoDivisionSub = document.getElementById('goleo-division-sub');
   }
 
   if (IS_CLUB_DETALLE) {
@@ -175,6 +189,40 @@ async function init() {
       await cargarClubes();
       await cargarProvincia(state.provincia);
       renderClub();
+      if (els.loader) els.loader.hidden = true;
+    } else if (IS_GOLEO) {
+      await cargarProvincia(state.goleoProvincia);
+      await cargarDivisionesGoleo(state.goleoProvincia);
+      const urlParams = new URLSearchParams(window.location.search);
+      const divisionParam = urlParams.get('division');
+      if (divisionParam) {
+        state.goleoDivisionId = divisionParam;
+        if (els.divisionSelect) els.divisionSelect.value = divisionParam;
+      }
+      if (els.divisionSelect) {
+        els.divisionSelect.addEventListener('change', (e) => {
+          state.goleoDivisionId = e.target.value;
+          const base = PATH.split('/').pop() || 'goleo.html';
+          const params = new URLSearchParams(window.location.search);
+          if (state.goleoDivisionId) {
+            params.set('division', state.goleoDivisionId);
+          } else {
+            params.delete('division');
+          }
+          window.location.href = `${base}?${params.toString()}`;
+          renderGoleadores();
+        });
+      }
+      if (els.provinceSelect) {
+        els.provinceSelect.addEventListener('change', async (e) => {
+          state.goleoProvincia = e.target.value;
+          state.goleoDivisionId = null;
+          if (els.divisionSelect) els.divisionSelect.value = '';
+          await cargarDivisionesGoleo(state.goleoProvincia);
+          renderGoleadores();
+        });
+      }
+      renderGoleadores();
       if (els.loader) els.loader.hidden = true;
     }
 
@@ -802,6 +850,110 @@ function renderClub() {
       `).join('');
     }
   }
+}
+
+// ---------- Goleo ----------
+async function cargarDivisionesGoleo(provinciaId) {
+  if (!els.divisionSelect) return;
+  els.divisionSelect.innerHTML = '<option value="">Cargando divisiones…</option>';
+  const res = await fetch(`data/${provinciaId}.json`, { cache: 'no-cache' });
+  if (!res.ok) {
+    els.divisionSelect.innerHTML = '<option value="">Error al cargar divisiones</option>';
+    return;
+  }
+  const data = await res.json();
+  els.divisionSelect.innerHTML = '<option value="">Seleccioná una división</option>';
+  data.divisiones.forEach((div) => {
+    const opt = document.createElement('option');
+    opt.value = div.id;
+    opt.textContent = div.nombre;
+    if (state.goleoDivisionId === div.id) opt.selected = true;
+    els.divisionSelect.appendChild(opt);
+  });
+}
+
+function calcularGoleadores(divisionId) {
+  if (!state.data || !state.data.divisiones) return [];
+  const div = state.data.divisiones.find((d) => d.id === divisionId);
+  if (!div) return [];
+
+  const golesPorClub = {};
+
+  const procesarPartido = (p) => {
+    if (p.golesLocal === undefined || p.golesVisitante === undefined) return;
+    // Goles a favor y en contra para local
+    if (!golesPorClub[p.local]) {
+      golesPorClub[p.local] = { club: p.local, PJ: 0, GF: 0, GC: 0 };
+    }
+    if (!golesPorClub[p.visitante]) {
+      golesPorClub[p.visitante] = { club: p.visitante, PJ: 0, GF: 0, GC: 0 };
+    }
+    golesPorClub[p.local].PJ++;
+    golesPorClub[p.visitante].PJ++;
+    golesPorClub[p.local].GF += p.golesLocal;
+    golesPorClub[p.local].GC += p.golesVisitante;
+    golesPorClub[p.visitante].GF += p.golesVisitante;
+    golesPorClub[p.visitante].GC += p.golesLocal;
+  };
+
+  div.partidos.forEach(procesarPartido);
+  div.proximosPartidos.forEach((p) => {
+    if (p.golesLocal !== undefined) procesarPartido(p);
+  });
+
+  const goleadores = Object.values(golesPorClub).map((c) => ({
+    ...c,
+    DG: c.GF - c.GC,
+    promedio: c.PJ > 0 ? (c.GF / c.PJ) : 0,
+  }));
+
+  // Ordenar por GF descendente, luego por DG descendente
+  goleadores.sort((a, b) => b.GF - a.GF || b.DG - a.DG || b.club.localeCompare(a.club));
+
+  return goleadores;
+}
+
+function renderGoleadores() {
+  if (!els.goleoLoader || !els.goleoContent || !els.goleoError || !els.goleoTableBody) return;
+
+  els.goleoLoader.hidden = false;
+  els.goleoContent.hidden = true;
+  els.goleoError.hidden = true;
+
+  if (!state.goleoDivisionId) {
+    els.goleoLoader.hidden = true;
+    els.goleoError.hidden = false;
+    els.goleoError.textContent = 'Seleccioná una división para ver las estadísticas de goleo.';
+    return;
+  }
+
+  const goleadores = calcularGoleadores(state.goleoDivisionId);
+  const div = state.data.divisiones.find((d) => d.id === state.goleoDivisionId);
+
+  if (els.goleoDivisionTitle) els.goleoDivisionTitle.textContent = div ? div.nombre : 'División';
+  if (els.goleoDivisionSub) els.goleoDivisionSub.textContent = div ? div.subtitulo : '';
+
+  if (goleadores.length === 0) {
+    els.goleoLoader.hidden = true;
+    els.goleoContent.hidden = false;
+    els.goleoTableBody.innerHTML = `<tr><td colspan="7" class="no-goleo">No hay datos de goleo para esta división.</td></tr>`;
+    return;
+  }
+
+  els.goleoTableBody.innerHTML = goleadores.map((g, i) => `
+    <tr>
+      <td class="pos">${i + 1}</td>
+      <td class="club">${escapeHtml(g.club)}</td>
+      <td class="stat">${g.PJ}</td>
+      <td class="stat goles">${g.GF}</td>
+      <td class="stat">${g.GC}</td>
+      <td class="stat">${g.DG >= 0 ? '+' : ''}${g.DG}</td>
+      <td class="stat">${g.promedio.toFixed(2)}</td>
+    </tr>
+  `).join('');
+
+  els.goleoLoader.hidden = true;
+  els.goleoContent.hidden = false;
 }
 
 // ---------- Utils ----------

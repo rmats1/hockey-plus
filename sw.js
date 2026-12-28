@@ -12,6 +12,7 @@ const STATIC_ASSETS = [
   './buscador.html',
   './calendario.html',
   './clubes.html',
+  './goleo.html',
   './galeria.html',
   './sumate.html',
   './contacto.html',

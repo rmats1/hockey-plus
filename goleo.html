@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="Estadísticas de goleo: máximos anotadores por división de hockey sobre césped en la comunidad Hockey Plus.">
+  <meta property="og:title" content="Hockey Plus — Estadísticas de goleo">
+  <meta property="og:description" content="Máximos anotadores por división de hockey sobre césped en Buenos Aires, Córdoba, Santa Fe y Mendoza.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hockey-plus.com.ar/goleo.html">
+  <meta property="og:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hockey Plus — Estadísticas de goleo">
+  <meta name="twitter:description" content="Máximos anotadores por división de hockey sobre césped en Buenos Aires, Córdoba, Santa Fe y Mendoza.">
+  <meta name="twitter:image" content="https://hockey-plus.com.ar/icons/og-image.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <meta name="theme-color" content="#0b7655">
+  <title>Hockey Plus — Estadísticas de goleo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .goleo-header {
+      display: flex; gap: 16px; align-items: center; margin-bottom: 24px; flex-wrap: wrap;
+    }
+    .goleo-select {
+      padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--surface); color: var(--fg); font: 14px var(--body);
+      min-width: 200px;
+    }
+    .goleo-select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+    .goleo-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .goleo-table th {
+      text-align: left; font: 600 12px var(--body); color: var(--muted);
+      text-transform: uppercase; letter-spacing: .05em; padding: 10px 8px;
+      border-bottom: 2px solid var(--line);
+    }
+    .goleo-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .goleo-table tr:hover { background: var(--surface-soft); }
+    .goleo-table .pos { font-weight: 700; color: var(--accent-strong); width: 30px; }
+    .goleo-table .club { font-weight: 600; color: var(--fg); }
+    .goleo-table .stat { text-align: center; font-variant-numeric: tabular-nums; }
+    .goleo-table .goles { font-weight: 700; color: var(--accent-strong); }
+    .no-goleo { text-align: center; color: var(--muted); padding: 40px 20px; }
+    .goleo-note { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="topline" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="nav-row">
+        <div class="brand" aria-label="Hockey Plus, hockey sobre césped en Buenos Aires">
+          <div class="mark" aria-hidden="true">H+</div>
+          <div>
+            <div class="brand-name">Hockey <span>Plus</span></div>
+            <div class="brand-sub">Comunidad de hockey · Argentina</div>
+          </div>
+        </div>
+
+        <label for="province-select" class="nav-label">Provincia</label>
+        <select id="province-select" class="province-select" aria-label="Seleccionar provincia">
+          <option value="buenos-aires">Buenos Aires</option>
+          <option value="cordoba">Córdoba</option>
+          <option value="santa-fe">Santa Fe</option>
+          <option value="mendoza">Mendoza</option>
+        </select>
+
+        <label for="division-select" class="nav-label">División</label>
+        <select id="division-select" class="province-select" aria-label="Seleccionar división">
+          <option value="">Seleccioná una división</option>
+        </select>
+
+        <a href="index.html" class="nav-btn">Resultados</a>
+        <a href="clubes.html" class="nav-btn">🏟️ Clubes</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="buscador.html" class="nav-btn">🔍 Buscar</a>
+        <a href="calendario.html" class="nav-btn">📅 Calendario</a>
+        <a href="galeria.html" class="nav-btn">📸 Galería</a>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema claro/oscuro">
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div class="goleo-header">
+        <div>
+          <h1>Estadísticas de goleo</h1>
+          <p style="color:var(--muted); font-size:14px; margin:4px 0 0;">
+            Goles totales anotados y recibidos por club, calculados a partir de los partidos jugados.
+          </p>
+        </div>
+      </div>
+
+      <div id="goleo-loader" class="loading" style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:40px 0;">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Cargando estadísticas…</p>
+      </div>
+
+      <div id="goleo-error" class="error" hidden style="padding:20px; text-align:center;"></div>
+
+      <div id="goleo-content" hidden>
+        <div id="goleo-division-info" style="margin-bottom:16px;">
+          <h2 id="goleo-division-title" style="font:700 20px var(--display); color:var(--fg); margin:0 0 6px;">División</h2>
+          <p id="goleo-division-sub" style="color:var(--muted); font-size:13px; margin:0;"></p>
+        </div>
+
+        <table class="goleo-table" role="table" aria-label="Tabla de goleadores por club">
+          <thead>
+            <tr>
+              <th scope="col" class="pos">#</th>
+              <th scope="col">Club</th>
+              <th scope="col" class="stat">PJ</th>
+              <th scope="col" class="stat">GF</th>
+              <th scope="col" class="stat">GC</th>
+              <th scope="col" class="stat">DG</th>
+              <th scope="col" class="stat">Promedio</th>
+            </tr>
+          </thead>
+          <tbody id="goleo-table-body"></tbody>
+        </table>
+
+        <p class="goleo-note">
+          Los datos se calculan automáticamente desde los partidos registrados de la división seleccionada.
+          Se cuentan los goles de todos los partidos disputados (local y visitante).
+        </p>
+      </div>
+    </main>
+
+    <footer>
+      <span class="footer-brand">H+ · Hockey Plus</span>
+      <span>Estadísticas de goleo de hockey sobre césped en Argentina.</span>
+    </footer>
+  </div>
+
+  <div id="loader" class="loading" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Cargando…</p>
+  </div>
+
+  <div id="error" class="error" hidden></div>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => console.log('Hockey Plus SW registrado:', reg.scope))
+        .catch((err) => console.log('Hockey Plus SW falló:', err));
+    }
+  </script>
+</body>
+</html>
