@@ -121,6 +121,12 @@ function initSelectors() {
     els.clubHeader = document.getElementById('club-header');
     els.clubMatches = document.getElementById('club-matches');
   }
+
+  els.btnExportPartidos = document.getElementById('btn-export-partidos');
+  els.btnExportPosiciones = document.getElementById('btn-export-posiciones');
+  els.btnExportJSON = document.getElementById('btn-export-json');
+  els.btnExportGoleo = document.getElementById('btn-export-goleo');
+  els.btnExportClubes = document.getElementById('btn-export-clubes');
 }
 
 // ---------- Init ----------
@@ -266,6 +272,42 @@ async function init() {
       }
       renderGoleadores();
       if (els.loader) els.loader.hidden = true;
+    }
+
+    // Exportación CSV/JSON
+    if (els.btnExportPartidos) {
+      els.btnExportPartidos.addEventListener('click', () => {
+        const div = state.data.divisiones.find(d => d.id === state.activeDivisionId);
+        if (div) exportPartidos(div, 'todos');
+      });
+    }
+    if (els.btnExportPosiciones) {
+      els.btnExportPosiciones.addEventListener('click', () => {
+        const div = state.data.divisiones.find(d => d.id === state.activeDivisionId);
+        if (div) exportPosiciones(div);
+      });
+    }
+    if (els.btnExportJSON) {
+      els.btnExportJSON.addEventListener('click', () => {
+        const div = state.data.divisiones.find(d => d.id === state.activeDivisionId);
+        if (div) {
+          const payload = {
+            provincia: state.provincia,
+            temporada: state.temporada,
+            division: div.nombre,
+            partidos: div.partidos,
+            proximosPartidos: div.proximosPartidos,
+            posiciones: div.posiciones
+          };
+          downloadJSON(payload, `${state.provincia}-${div.id}-completo`.replace(/\s+/g, '-').toLowerCase());
+        }
+      });
+    }
+    if (els.btnExportGoleo) {
+      els.btnExportGoleo.addEventListener('click', () => exportGoleo());
+    }
+    if (els.btnExportClubes) {
+      els.btnExportClubes.addEventListener('click', () => exportClubes());
     }
 
     // Modal de galería: cerrar con botón o click fuera
@@ -1008,3 +1050,127 @@ function escapeHtml(text) {
 }
 
 init();
+
+// ---------- Exportación CSV/JSON ----------
+
+function escapeCSV(value) {
+  if (value == null) return '';
+  const str = String(value);
+  if (str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
+    return '"' + str.replace(/"/g, '""') + '"';
+  }
+  return str;
+}
+
+function downloadBlob(content, filename, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function downloadCSV(rows, filename) {
+  if (!rows || rows.length === 0) return;
+  const headers = Object.keys(rows[0]);
+  const csv = [
+    headers.map(escapeCSV).join(','),
+    ...rows.map(r => headers.map(h => escapeCSV(r[h])).join(','))
+  ].join('\r\n');
+  downloadBlob(csv, filename + '.csv', 'text/csv;charset=utf-8');
+}
+
+function downloadJSON(data, filename) {
+  const json = JSON.stringify(data, null, 2);
+  downloadBlob(json, filename + '.json', 'application/json;charset=utf-8');
+}
+
+function exportPartidos(div, tipo = 'todos') {
+  let rows = [];
+  if (tipo === 'todos' || tipo === 'resultados') {
+    div.partidos.forEach(p => {
+      rows.push({
+        Tipo: 'Resultado',
+        Fecha: p.fecha,
+        Hora: p.hora,
+        Local: p.local,
+        'Goles Local': p.golesLocal,
+        'Goles Visitante': p.golesVisitante,
+        Visitante: p.visitante,
+        'Fecha Partido': p.fechaPartido,
+        Jornada: p.jornada
+      });
+    });
+  }
+  if (tipo === 'todos' || tipo === 'proximos') {
+    div.proximosPartidos.forEach(p => {
+      rows.push({
+        Tipo: 'Próximo',
+        Fecha: p.fecha,
+        Hora: p.hora,
+        Local: p.local,
+        'Goles Local': p.golesLocal !== undefined ? p.golesLocal : '',
+        'Goles Visitante': p.golesVisitante !== undefined ? p.golesVisitante : '',
+        Visitante: p.visitante,
+        'Fecha Partido': p.fechaPartido,
+        Jornada: p.jornada
+      });
+    });
+  }
+  const safeName = `${state.provincia}-${div.id}-partidos`.replace(/\s+/g, '-').toLowerCase();
+  downloadCSV(rows, safeName);
+}
+
+function exportPosiciones(div) {
+  const rows = div.posiciones.map((t, i) => ({
+    Posición: i + 1,
+    Club: t.club,
+    PJ: t.PJ,
+    PG: t.PG,
+    PE: t.PE,
+    PP: t.PP,
+    GF: t.GF,
+    GC: t.GC,
+    DG: t.DG,
+    PTS: t.PTS
+  }));
+  const safeName = `${state.provincia}-${div.id}-posiciones`.replace(/\s+/g, '-').toLowerCase();
+  downloadCSV(rows, safeName);
+}
+
+function exportGoleo() {
+  if (!state.goleoDivisionId) return;
+  const goleadores = calcularGoleadores(state.goleoDivisionId);
+  const div = state.data.divisiones.find((d) => d.id === state.goleoDivisionId);
+  const rows = goleadores.map((g, i) => ({
+    Posición: i + 1,
+    Club: g.club,
+    PJ: g.PJ,
+    GF: g.GF,
+    GC: g.GC,
+    DG: g.DG,
+    Promedio: g.promedio.toFixed(2)
+  }));
+  const safeName = `${state.provincia}-${state.goleoDivisionId}-goleo`.replace(/\s+/g, '-').toLowerCase();
+  downloadCSV(rows, safeName);
+}
+
+function exportClubes() {
+  if (!state.clubes) return;
+  const rows = state.clubes.clubes.map(c => ({
+    ID: c.id,
+    Nombre: c.nombre,
+    Ciudad: c.ciudad,
+    Cancha: c.cancha,
+    Dirección: c.direccion,
+    Teléfono: c.telefono,
+    Email: c.email,
+    Instagram: c.instagram,
+    Divisiones: c.divisiones.join(', ')
+  }));
+  downloadCSV(rows, 'clubes-hockey-plus'.replace(/\s+/g, '-').toLowerCase());
+}
