@@ -67,9 +67,7 @@ Deben pasar 35/35 pruebas sin errores.
 2. **Capturas de pantalla PWA** (`screenshots/mobile-1.png` 390×844, `screenshots/desktop-1.png` 1280×720)
 3. **Agregar provincia Mendoza**: `data/mendoza.json` con 2 divisiones, opción en `<select>` de los 11 HTMLs, registro en `PROVINCIAS` de `js/app.js`
 4. **Página por club**: `club.html?id=...` con detalle completo y partidos del club
-
-### Medio plazo
-5. **Conectar formularios a backend real**: contacto y sumate usan simulación local. Opciones: Formspree, Getform, o backend propio.
+5. **Conectar formularios a backend real** (Formspree): `contacto.html` y `sumate.html` ya tienen `action` con endpoint de Formspree y `js/app.js` envía via `fetch`. **Pendiente:** crear cuenta en [formspree.io](https://formspree.io), obtener los IDs de endpoint y reemplazarlos en los HTML (`TU_ID_FORMULARIO_CONTACTO` y `TU_ID_FORMULARIO_SUMAte`).
 6. **Estadísticas de goleo**: máximos anotadores por división.
 7. **Temporadas anteriores**: 2025, 2024 para comparar.
 
