@@ -3,10 +3,20 @@
    buscador, calendario, contacto y sobre. Todo funciona localmente. */
 
 const PROVINCIAS = {
-  'buenos-aires': 'data/buenos-aires.json',
-  'cordoba': 'data/cordoba.json',
-  'santa-fe': 'data/santa-fe.json',
-  'mendoza': 'data/mendoza.json',
+  'buenos-aires': {
+    2026: 'data/buenos-aires.json',
+    2025: 'data/buenos-aires-2025.json',
+    2024: 'data/buenos-aires-2024.json',
+  },
+  'cordoba': {
+    2026: 'data/cordoba.json',
+  },
+  'santa-fe': {
+    2026: 'data/santa-fe.json',
+  },
+  'mendoza': {
+    2026: 'data/mendoza.json',
+  },
 };
 
 const PATH = window.location.pathname;
@@ -34,6 +44,7 @@ const state = {
   galeriaFiltro: 'todos',
   goleoProvincia: 'buenos-aires',
   goleoDivisionId: null,
+  temporada: 2026,
 };
 
 const els = {};
@@ -42,6 +53,7 @@ function initSelectors() {
   els.themeToggle = document.getElementById('theme-toggle');
   els.themeIcon = document.getElementById('theme-icon');
   els.provinceSelect = document.getElementById('province-select');
+  els.seasonSelect = document.getElementById('season-select');
   els.loader = document.getElementById('loader');
   els.error = document.getElementById('error');
 
@@ -119,6 +131,17 @@ async function init() {
   if (els.themeToggle) els.themeToggle.addEventListener('click', toggleTheme);
   loadTheme();
 
+  // Temporada desde URL
+  const urlParamsInit = new URLSearchParams(window.location.search);
+  const temporadaParam = urlParamsInit.get('temporada');
+  if (temporadaParam) {
+    const temporadaNum = parseInt(temporadaParam, 10);
+    if (!isNaN(temporadaNum)) {
+      state.temporada = temporadaNum;
+      if (els.seasonSelect) els.seasonSelect.value = String(temporadaNum);
+    }
+  }
+
   // Selector de provincia
   if (els.provinceSelect) {
     const urlParams = new URLSearchParams(window.location.search);
@@ -130,19 +153,38 @@ async function init() {
     els.provinceSelect.addEventListener('change', (e) => {
       const val = e.target.value;
       const base = PATH.split('/').pop() || 'index.html';
-      window.location.href = `${base}?provincia=${val}`;
+      const temporada = state.temporada;
+      // Verificar si la temporada existe para la nueva provincia
+      const temporadaValida = PROVINCIAS[val] && PROVINCIAS[val][temporada];
+      const temporadaUrl = temporadaValida ? `&temporada=${temporada}` : '';
+      window.location.href = `${base}?provincia=${val}${temporadaUrl}`;
+    });
+  }
+
+  // Selector de temporada
+  if (els.seasonSelect) {
+    els.seasonSelect.addEventListener('change', (e) => {
+      const temporada = parseInt(e.target.value, 10);
+      const base = PATH.split('/').pop() || 'index.html';
+      const provincia = state.provincia;
+      // Verificar si la temporada existe para la provincia actual
+      const temporadaValida = PROVINCIAS[provincia] && PROVINCIAS[provincia][temporada];
+      if (!temporadaValida) return;
+      const urlParams = new URLSearchParams(window.location.search);
+      urlParams.set('temporada', String(temporada));
+      window.location.href = `${base}?${urlParams.toString()}`;
     });
   }
 
   try {
     if (IS_INDEX) {
-      await cargarProvincia(state.provincia);
+      await cargarProvincia(state.provincia, state.temporada);
       renderTabs();
       const primera = state.data.divisiones[0];
       setDivision(primera.id);
       if (els.loader) els.loader.hidden = true;
     } else if (IS_DIVISION) {
-      await cargarProvincia(state.provincia);
+      await cargarProvincia(state.provincia, state.temporada);
       const urlParams = new URLSearchParams(window.location.search);
       const divisionId = urlParams.get('division');
       if (!divisionId || !state.data.divisiones.find(d => d.id === divisionId)) {
@@ -158,11 +200,11 @@ async function init() {
       renderNoticia();
       if (els.loader) els.loader.hidden = true;
     } else if (IS_BUSCADOR) {
-      await cargarProvincia(state.provincia);
+      await cargarProvincia(state.provincia, state.temporada);
       initBuscador();
       if (els.loader) els.loader.hidden = true;
     } else if (IS_CALENDARIO) {
-      await cargarProvincia(state.provincia);
+      await cargarProvincia(state.provincia, state.temporada);
       renderCalendario();
       if (els.loader) els.loader.hidden = true;
     } else if (IS_CONTACTO) {
@@ -187,7 +229,7 @@ async function init() {
       if (els.loader) els.loader.hidden = true;
     } else if (IS_CLUB_DETALLE) {
       await cargarClubes();
-      await cargarProvincia(state.provincia);
+      await cargarProvincia(state.provincia, state.temporada);
       renderClub();
       if (els.loader) els.loader.hidden = true;
     } else if (IS_GOLEO) {
@@ -260,12 +302,13 @@ function toggleTheme() {
 }
 
 // ---------- Datos ----------
-async function cargarProvincia(provinciaId) {
-  const url = PROVINCIAS[provinciaId];
+async function cargarProvincia(provinciaId, temporada = 2026) {
+  const url = PROVINCIAS[provinciaId][temporada];
   const res = await fetch(url, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`No se pudieron cargar los datos de ${provinciaId} (${res.status})`);
+  if (!res.ok) throw new Error(`No se pudieron cargar los datos de ${provinciaId} (${temporada}) (${res.status})`);
   state.data = await res.json();
-  document.title = `Hockey Plus — ${state.data.provincia}`;
+  state.temporada = temporada;
+  document.title = `Hockey Plus — ${state.data.provincia} · ${temporada}`;
 }
 
 async function cargarNoticia() {

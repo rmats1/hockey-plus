@@ -1,0 +1,50 @@
+{
+  "provincia": "Buenos Aires",
+  "region": "AMBA",
+  "temporada": 2025,
+  "notaIndependencia": "Sitio independiente y comunitario. Temporada 2025. No está afiliado a AHBA ni a ninguna entidad oficial.",
+  "divisiones": [
+    {
+      "id": "caballeros-a",
+      "nombre": "Caballeros A",
+      "subtitulo": "Primera A · Masculino",
+      "fechaActual": "Fecha 22",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "16:00", "local": "SAN FERNANDO", "visitante": "MITRE", "golesLocal": 3, "golesVisitante": 1, "jornada": "22", "fechaPartido": "20 sep" },
+        { "fecha": "Sáb", "hora": "16:00", "local": "DUCLO", "visitante": "HURLING", "golesLocal": 2, "golesVisitante": 2, "jornada": "22", "fechaPartido": "20 sep" },
+        { "fecha": "Dom", "hora": "11:00", "local": "QUILMES", "visitante": "CIUDAD", "golesLocal": 1, "golesVisitante": 4, "jornada": "22", "fechaPartido": "21 sep" }
+      ],
+      "posiciones": [
+        { "club": "SAN FERNANDO", "PJ": 21, "PG": 16, "PE": 3, "PP": 2, "GF": 62, "GC": 20, "DG": 42, "PTS": 51 },
+        { "club": "MITRE", "PJ": 21, "PG": 15, "PE": 4, "PP": 2, "GF": 58, "GC": 25, "DG": 33, "PTS": 49 },
+        { "club": "DUCLO", "PJ": 21, "PG": 13, "PE": 5, "PP": 3, "GF": 54, "GC": 28, "DG": 26, "PTS": 44 },
+        { "club": "HURLING", "PJ": 21, "PG": 12, "PE": 6, "PP": 3, "GF": 50, "GC": 35, "DG": 15, "PTS": 42 },
+        { "club": "CIUDAD", "PJ": 21, "PG": 10, "PE": 6, "PP": 5, "GF": 42, "GC": 38, "DG": 4, "PTS": 36 },
+        { "club": "QUILMES", "PJ": 21, "PG": 9, "PE": 5, "PP": 7, "GF": 39, "GC": 41, "DG": -2, "PTS": 32 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "15:00", "local": "MITRE", "visitante": "QUILMES", "cancha": "Cancha Principal", "jornada": "23" },
+        { "fecha": "Dom", "hora": "10:00", "local": "DUCLO", "visitante": "CIUDAD", "cancha": "Cancha 2", "jornada": "23" }
+      ]
+    },
+    {
+      "id": "damas-a",
+      "nombre": "Damas A",
+      "subtitulo": "Primera A · Femenino",
+      "fechaActual": "Fecha 22",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "14:00", "local": "SAN FERNANDO", "visitante": "GEBA", "golesLocal": 2, "golesVisitante": 0, "jornada": "22", "fechaPartido": "19 sep" },
+        { "fecha": "Sáb", "hora": "16:00", "local": "CIUDAD", "visitante": "SAN MARTÍN", "golesLocal": 3, "golesVisitante": 1, "jornada": "22", "fechaPartido": "19 sep" }
+      ],
+      "posiciones": [
+        { "club": "SAN FERNANDO", "PJ": 21, "PG": 18, "PE": 1, "PP": 2, "GF": 68, "GC": 18, "DG": 50, "PTS": 55 },
+        { "club": "GEBA", "PJ": 21, "PG": 15, "PE": 3, "PP": 3, "GF": 55, "GC": 26, "DG": 29, "PTS": 48 },
+        { "club": "CIUDAD", "PJ": 21, "PG": 13, "PE": 4, "PP": 4, "GF": 48, "GC": 32, "DG": 16, "PTS": 43 },
+        { "club": "SAN MARTÍN", "PJ": 21, "PG": 8, "PE": 5, "PP": 8, "GF": 35, "GC": 44, "DG": -9, "PTS": 29 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "14:00", "local": "GEBA", "visitante": "CIUDAD", "cancha": "Cancha Principal", "jornada": "23" }
+      ]
+    }
+  ]
+}

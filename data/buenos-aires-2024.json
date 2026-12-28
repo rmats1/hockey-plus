@@ -1,0 +1,45 @@
+{
+  "provincia": "Buenos Aires",
+  "region": "AMBA",
+  "temporada": 2024,
+  "notaIndependencia": "Sitio independiente y comunitario. Temporada 2024. No está afiliado a AHBA ni a ninguna entidad oficial.",
+  "divisiones": [
+    {
+      "id": "caballeros-a",
+      "nombre": "Caballeros A",
+      "subtitulo": "Primera A · Masculino",
+      "fechaActual": "Fecha 20",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "16:00", "local": "SAN FERNANDO", "visitante": "MITRE", "golesLocal": 2, "golesVisitante": 2, "jornada": "20", "fechaPartido": "15 oct" },
+        { "fecha": "Dom", "hora": "11:00", "local": "DUCLO", "visitante": "QUILMES", "golesLocal": 4, "golesVisitante": 1, "jornada": "20", "fechaPartido": "16 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN FERNANDO", "PJ": 19, "PG": 14, "PE": 3, "PP": 2, "GF": 55, "GC": 22, "DG": 33, "PTS": 45 },
+        { "club": "MITRE", "PJ": 19, "PG": 13, "PE": 4, "PP": 2, "GF": 50, "GC": 26, "DG": 24, "PTS": 43 },
+        { "club": "DUCLO", "PJ": 19, "PG": 11, "PE": 5, "PP": 3, "GF": 48, "GC": 30, "DG": 18, "PTS": 38 },
+        { "club": "QUILMES", "PJ": 19, "PG": 9, "PE": 4, "PP": 6, "GF": 38, "GC": 36, "DG": 2, "PTS": 31 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "15:00", "local": "MITRE", "visitante": "QUILMES", "cancha": "Cancha Principal", "jornada": "21" }
+      ]
+    },
+    {
+      "id": "damas-a",
+      "nombre": "Damas A",
+      "subtitulo": "Primera A · Femenino",
+      "fechaActual": "Fecha 20",
+      "partidos": [
+        { "fecha": "Sáb", "hora": "14:00", "local": "SAN FERNANDO", "visitante": "GEBA", "golesLocal": 3, "golesVisitante": 1, "jornada": "20", "fechaPartido": "14 oct" },
+        { "fecha": "Dom", "hora": "11:00", "local": "CIUDAD", "visitante": "SAN MARTÍN", "golesLocal": 2, "golesVisitante": 2, "jornada": "20", "fechaPartido": "15 oct" }
+      ],
+      "posiciones": [
+        { "club": "SAN FERNANDO", "PJ": 19, "PG": 16, "PE": 2, "PP": 1, "GF": 62, "GC": 16, "DG": 46, "PTS": 50 },
+        { "club": "GEBA", "PJ": 19, "PG": 14, "PE": 3, "PP": 2, "GF": 52, "GC": 24, "DG": 28, "PTS": 45 },
+        { "club": "CIUDAD", "PJ": 19, "PG": 10, "PE": 4, "PP": 5, "GF": 44, "GC": 34, "DG": 10, "PTS": 34 }
+      ],
+      "proximosPartidos": [
+        { "fecha": "Sáb", "hora": "14:00", "local": "GEBA", "visitante": "CIUDAD", "cancha": "Cancha Principal", "jornada": "21" }
+      ]
+    }
+  ]
+}
