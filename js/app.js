@@ -524,6 +524,38 @@ function renderCalendario() {
   });
 }
 
+// ---------- Envío de formularios ----------
+async function enviarFormulario(form, btn, msg, textoOriginal) {
+  const formData = new FormData(form);
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    btn.textContent = textoOriginal;
+    btn.disabled = false;
+
+    if (res.ok) {
+      form.reset();
+      msg.classList.add('visible');
+      setTimeout(() => msg.classList.remove('visible'), 5000);
+    } else {
+      const data = await res.json().catch(() => ({}));
+      msg.innerHTML = `<strong>Error al enviar.</strong> ${data.error || 'Intentalo de nuevo más tarde.'}`;
+      msg.classList.add('visible');
+      setTimeout(() => msg.classList.remove('visible'), 5000);
+    }
+  } catch (err) {
+    btn.textContent = textoOriginal;
+    btn.disabled = false;
+    msg.innerHTML = `<strong>Error de conexión.</strong> Revisá tu internet e intentalo de nuevo.`;
+    msg.classList.add('visible');
+    setTimeout(() => msg.classList.remove('visible'), 5000);
+  }
+}
+
 // ---------- Contacto ----------
 function initContacto() {
   const form = document.getElementById('contacto-form');
@@ -537,13 +569,7 @@ function initContacto() {
     btn.textContent = 'Enviando…';
     btn.disabled = true;
 
-    setTimeout(() => {
-      btn.textContent = textoOriginal;
-      btn.disabled = false;
-      form.reset();
-      msg.classList.add('visible');
-      setTimeout(() => msg.classList.remove('visible'), 5000);
-    }, 1200);
+    enviarFormulario(form, btn, msg, textoOriginal);
   });
 }
 
@@ -694,13 +720,7 @@ function initSumate() {
     btn.textContent = 'Enviando…';
     btn.disabled = true;
 
-    setTimeout(() => {
-      btn.textContent = textoOriginal;
-      btn.disabled = false;
-      form.reset();
-      msg.classList.add('visible');
-      setTimeout(() => msg.classList.remove('visible'), 5000);
-    }, 1200);
+    enviarFormulario(form, btn, msg, textoOriginal);
   });
 }
 
